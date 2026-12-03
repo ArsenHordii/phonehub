@@ -1,0 +1,31 @@
+<%# Історія замовлень покупця (FR-1.5) — власний код %>
+<% content_for :title, "Мої замовлення" %>
+<h1 class="h3 mb-3">Мої замовлення</h1>
+<% if @orders.empty? %>
+  <div class="empty-state">
+    <i class="bi bi-bag"></i>
+    <p>Ви ще нічого не замовляли.</p>
+    <%= link_to "Перейти до каталогу", catalog_path, class: "btn btn-accent" %>
+  </div>
+<% else %>
+  <div class="table-responsive">
+    <table class="table align-middle bg-white">
+      <thead class="table-light">
+        <tr><th scope="col">Номер</th><th scope="col">Дата</th><th scope="col">Телефони</th>
+            <th scope="col" class="text-end">Сума</th><th scope="col">Стан</th><th scope="col">Оплата</th></tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td><%= link_to order.number, order %></td>
+            <td class="text-nowrap"><%= l order.created_at.to_date %></td>
+            <td class="small"><%= order.items.map { |i| "#{i.product_name} × #{i.quantity}" }.join(", ") %></td>
+            <td class="text-end text-nowrap"><%= uah(order.total) %></td>
+            <td><%= status_badge(order) %></td>
+            <td><%= payment_badge(order) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

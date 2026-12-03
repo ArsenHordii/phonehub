@@ -11,7 +11,7 @@
   <p class="mb-3">
     <%= stars(product.rating) %>
     <span class="text-secondary">
-      <%= product.rating ? "#{product.rating} · " : "" %><%= product.approved_reviews.size %> відгуків
+      <%= product.rating ? "#{decimal(product.rating)} · " : "" %><%= plural(product.approved_reviews.size, "відгук", "відгуки", "відгуків") %>
     </span>
   </p>
 

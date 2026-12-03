@@ -11,7 +11,7 @@ class Product < ApplicationRecord
 
   belongs_to :category
   belongs_to :brand
-  has_many :variants, -> { order(:storage_gb, :price) },
+  has_many :variants, -> { order(:storage_gb, :price, :id) },
            class_name: "ProductVariant", dependent: :destroy,
            inverse_of: :product
   has_many :reviews, dependent: :destroy

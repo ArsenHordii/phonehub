@@ -1,0 +1,70 @@
+<%# Сторінка замовлення: стан, оплата, позиції, історія (FR-4.7, FR-1.5) — власний код %>
+<% content_for :title, "Замовлення #{@order.number}" %>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Замовлення <%= @order.number %></h1>
+    <p class="text-secondary mb-0">від <%= l @order.created_at %> · <%= status_badge(@order) %> <%= payment_badge(@order) %></p>
+  </div>
+  <div class="d-flex gap-2">
+    <% if @order.awaiting_payment? %>
+      <%= link_to new_order_payment_path(@order), class: "btn btn-accent" do %><i class="bi bi-credit-card"></i> Оплатити <%= uah(@order.total) %><% end %>
+    <% end %>
+    <% if Current.user && @order.user == Current.user && @order.cancellable_by_customer? %>
+      <%= button_to "Скасувати замовлення", cancel_order_path(@order), method: :patch,
+                    class: "btn btn-outline-danger",
+                    form: { data: { turbo_confirm: "Скасувати замовлення #{@order.number}?" } } %>
+    <% end %>
+  </div>
+</div>
+
+<% unless @order.cancelled? %>
+  <% steps = %w[created confirmed shipped completed] %>
+  <% reached = steps.index(@order.status) %>
+  <ol class="order-steps mb-4">
+    <% steps.each_with_index do |step, i| %>
+      <li class="<%= "done" if i <= reached %>"><%= Order::STATUSES[step].capitalize %></li>
+    <% end %>
+  </ol>
+<% end %>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="panel mb-4"><%= render "orders/items", order: @order %></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="panel mb-3">
+      <h2 class="h6">Отримувач</h2>
+      <p class="mb-0"><%= @order.full_name %><br><%= @order.phone %><br><%= @order.email %></p>
+    </div>
+    <div class="panel mb-3">
+      <h2 class="h6">Доставка</h2>
+      <p class="mb-0"><%= @order.delivery_label %><% unless @order.delivery_pickup? %><br><%= @order.city %>, <%= @order.delivery_address %><% end %></p>
+    </div>
+    <div class="panel mb-3">
+      <h2 class="h6">Оплата</h2>
+      <p class="mb-0">
+        <%= @order.payment_label %><br>
+        <%= @order.payment_status_label.capitalize %>
+        <% if @order.card_last4.present? %>· <%= @order.card_brand %> •••• <%= @order.card_last4 %><% end %>
+        <% if @order.paid_at %><br><span class="small text-secondary"><%= l @order.paid_at %></span><% end %>
+      </p>
+    </div>
+    <% if @order.comment.present? %>
+      <div class="panel mb-3"><h2 class="h6">Коментар</h2><p class="mb-0"><%= @order.comment %></p></div>
+    <% end %>
+    <% if @order.status_changes.any? %>
+      <div class="panel">
+        <h2 class="h6">Історія</h2>
+        <ul class="history small">
+          <li><%= l @order.created_at %> — оформлено</li>
+          <% @order.status_changes.each do |change| %>
+            <li><%= l change.created_at %> — <%= change.to_label %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+</div>
+<% if Current.user %>
+  <p class="mt-3"><%= link_to orders_path do %><i class="bi bi-arrow-left"></i> Усі мої замовлення<% end %></p>
+<% end %>

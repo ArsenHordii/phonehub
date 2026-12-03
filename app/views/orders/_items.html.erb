@@ -1,0 +1,33 @@
+<%# Позиції замовлення (знімок назви та ціни) — власний код %>
+<div class="table-responsive">
+  <table class="table align-middle mb-0">
+    <thead class="table-light">
+      <tr><th scope="col">Телефон</th><th scope="col" class="text-end">Ціна</th>
+          <th scope="col" class="text-center">К-сть</th><th scope="col" class="text-end">Сума</th></tr>
+    </thead>
+    <tbody>
+      <% order.items.each do |item| %>
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <%= product_image(item.product, :thumb, alt: "", class: "thumb-sm") %>
+              <div>
+                <%= link_to item.product_name, item.product %>
+                <div class="small text-secondary"><%= item.variant_label %></div>
+              </div>
+            </div>
+          </td>
+          <td class="text-end text-nowrap"><%= uah(item.unit_price) %></td>
+          <td class="text-center"><%= item.quantity %></td>
+          <td class="text-end text-nowrap"><%= uah(item.subtotal) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3" class="text-end">Товари</td><td class="text-end text-nowrap"><%= uah(order.items_total) %></td></tr>
+      <tr><td colspan="3" class="text-end">Доставка</td>
+          <td class="text-end text-nowrap"><%= order.delivery_cost.zero? ? "безкоштовно" : uah(order.delivery_cost) %></td></tr>
+      <tr class="fw-bold"><td colspan="3" class="text-end">Разом</td><td class="text-end text-nowrap"><%= uah(order.total) %></td></tr>
+    </tfoot>
+  </table>
+</div>

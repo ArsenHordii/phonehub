@@ -1,0 +1,68 @@
+<%# Демо-оплата карткою (FR-4.8). Номер картки та CVV не
+    зберігаються і не повертаються у форму (NFR-4) — власний код %>
+<% content_for :title, "Оплата замовлення #{@order.number}" %>
+<div class="row g-4 justify-content-center">
+  <div class="col-lg-6">
+    <h1 class="h3 mb-1">Оплата замовлення <%= @order.number %></h1>
+    <p class="text-secondary">До сплати: <strong class="text-body fs-5"><%= uah(@order.total) %></strong></p>
+
+    <%= form_with model: @payment, scope: :payment, url: order_payment_path(@order),
+                  class: "panel", data: { controller: "card-input" }, autocomplete: "on" do |f| %>
+      <div class="card-preview mb-4" aria-hidden="true">
+        <div class="d-flex justify-content-between">
+          <span><i class="bi bi-phone"></i> PhoneHub Pay</span>
+          <strong data-card-input-target="brand"></strong>
+        </div>
+        <div class="number" data-card-input-target="previewNumber">•••• •••• •••• ••••</div>
+        <div class="d-flex justify-content-between small">
+          <span data-card-input-target="previewHolder"><%= @payment.holder.presence || "ІМ'Я ВЛАСНИКА" %></span>
+          <span data-card-input-target="previewExpiry"><%= @payment.expiry.presence || "ММ/РР" %></span>
+        </div>
+      </div>
+
+      <% if @payment.errors[:base].any? %>
+        <div class="alert alert-danger py-2"><i class="bi bi-x-octagon"></i> <%= @payment.errors[:base].to_sentence %></div>
+      <% end %>
+      <div class="mb-3">
+        <%= f.label :card_number, "Номер картки", class: "form-label" %>
+        <%= f.text_field :card_number, value: nil, inputmode: "numeric", autocomplete: "cc-number",
+                         placeholder: "0000 0000 0000 0000", maxlength: 23,
+                         class: "form-control form-control-lg #{invalid_class(@payment, :card_number)}",
+                         data: { card_input_target: "number", action: "input->card-input#formatNumber" } %>
+        <%= field_error(@payment, :card_number) %>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-6">
+          <%= f.label :expiry, "Строк дії", class: "form-label" %>
+          <%= f.text_field :expiry, inputmode: "numeric", autocomplete: "cc-exp", placeholder: "ММ/РР",
+                           maxlength: 5, class: "form-control #{invalid_class(@payment, :expiry)}",
+                           data: { card_input_target: "expiry", action: "input->card-input#formatExpiry" } %>
+          <%= field_error(@payment, :expiry) %>
+        </div>
+        <div class="col-6">
+          <%= f.label :cvv, "CVV", class: "form-label" %>
+          <%= f.password_field :cvv, value: nil, inputmode: "numeric", autocomplete: "cc-csc",
+                               maxlength: 3, class: "form-control #{invalid_class(@payment, :cvv)}",
+                               data: { card_input_target: "cvv", action: "input->card-input#formatCvv" } %>
+          <%= field_error(@payment, :cvv) %>
+        </div>
+      </div>
+      <div class="mb-3">
+        <%= f.label :holder, "Власник картки (латиницею)", class: "form-label" %>
+        <%= f.text_field :holder, autocomplete: "cc-name", placeholder: "IVAN PETRENKO",
+                         class: "form-control text-uppercase #{invalid_class(@payment, :holder)}",
+                         data: { card_input_target: "holder", action: "input->card-input#formatHolder" } %>
+        <%= field_error(@payment, :holder) %>
+      </div>
+      <%= f.button type: "submit", class: "btn btn-accent btn-lg w-100" do %>
+        <i class="bi bi-lock"></i> Оплатити <%= uah(@order.total) %>
+      <% end %>
+      <p class="small text-secondary mt-3 mb-0">
+        <i class="bi bi-shield-lock"></i> Демонстраційний режим: кошти не списуються, повний номер картки
+        та CVV не зберігаються. Тестові картки: <code>4242 4242 4242 4242</code> — успішна оплата,
+        <code>4000 0000 0000 0002</code> — відмова банку; строк дії — будь-який майбутній.
+      </p>
+    <% end %>
+    <p class="mt-3"><%= link_to "Оплатити пізніше", order_path(@order) %></p>
+  </div>
+</div>

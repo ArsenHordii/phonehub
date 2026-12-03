@@ -1,0 +1,82 @@
+<%# Кошик: зміна кількості, видалення, підсумок (FR-4.1–FR-4.3) — власний код %>
+<% content_for :title, "Кошик" %>
+<h1 class="h3 mb-3">Кошик</h1>
+<% if @items.empty? %>
+  <div class="empty-state">
+    <i class="bi bi-cart3"></i>
+    <p>Кошик порожній. Оберіть телефон у каталозі.</p>
+    <%= link_to "Перейти до каталогу", catalog_path, class: "btn btn-accent" %>
+  </div>
+<% else %>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="table-responsive">
+        <table class="table align-middle bg-white mb-0">
+          <thead class="table-light">
+            <tr><th scope="col">Телефон</th><th scope="col" class="text-end">Ціна</th>
+                <th scope="col" class="text-center">Кількість</th><th scope="col" class="text-end">Сума</th>
+                <th scope="col"><span class="visually-hidden">Дії</span></th></tr>
+          </thead>
+          <tbody>
+            <% @items.each do |item| %>
+              <% variant = item.product_variant %>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <%= product_image(variant.product, :thumb, alt: "", class: "thumb-sm") %>
+                    <div>
+                      <%= link_to variant.product.name, product_path(variant.product, variant: variant.id) %>
+                      <div class="small text-secondary"><%= variant.label %></div>
+                      <% if item.quantity > variant.stock %>
+                        <div class="small text-danger">На складі лише <%= variant.stock %> шт.</div>
+                      <% end %>
+                    </div>
+                  </div>
+                </td>
+                <td class="text-end text-nowrap"><%= uah(variant.price) %></td>
+                <td>
+                  <div class="qty">
+                    <%= button_to "−", cart_item_path(item), method: :patch,
+                                  params: { quantity: item.quantity - 1 },
+                                  class: "btn btn-sm btn-outline-secondary", "aria-label": "Зменшити кількість" %>
+                    <span><%= item.quantity %></span>
+                    <%= button_to "+", cart_item_path(item), method: :patch,
+                                  params: { quantity: item.quantity + 1 },
+                                  class: "btn btn-sm btn-outline-secondary", "aria-label": "Збільшити кількість",
+                                  disabled: item.quantity >= [ variant.stock, CartItem::MAX_QUANTITY ].min %>
+                  </div>
+                </td>
+                <td class="text-end text-nowrap fw-semibold"><%= uah(item.subtotal) %></td>
+                <td class="text-end">
+                  <%= button_to cart_item_path(item), method: :delete,
+                                class: "btn btn-sm btn-link text-danger", "aria-label": "Видалити з кошика",
+                                form: { data: { turbo_confirm: "Видалити «#{variant.full_name}» з кошика?" } } do %>
+                    <i class="bi bi-trash3"></i>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= link_to catalog_path, class: "btn btn-link px-0 mt-2" do %><i class="bi bi-arrow-left"></i> Продовжити покупки<% end %>
+    </div>
+    <div class="col-lg-4">
+      <div class="card summary"><div class="card-body p-4">
+        <h2 class="h5 mb-3">Разом</h2>
+        <dl class="summary-list">
+          <dt>Товари (<%= current_cart.items_count %> шт.)</dt><dd><%= uah(current_cart.total) %></dd>
+          <dt>Доставка</dt><dd>на наступному кроці</dd>
+          <dt class="total">До сплати</dt><dd class="total"><%= uah(current_cart.total) %></dd>
+        </dl>
+        <% if current_cart.total < Order::FREE_DELIVERY_FROM %>
+          <p class="small text-secondary">Додайте товарів на <%= uah(Order::FREE_DELIVERY_FROM - current_cart.total) %>,
+            щоб доставка поштою була безкоштовною.</p>
+        <% else %>
+          <p class="small text-success"><i class="bi bi-truck"></i> Доставка поштою безкоштовна.</p>
+        <% end %>
+        <%= link_to "Оформити замовлення", new_order_path, class: "btn btn-accent btn-lg w-100" %>
+      </div></div>
+    </div>
+  </div>
+<% end %>
