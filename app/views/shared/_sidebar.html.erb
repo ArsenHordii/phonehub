@@ -1,0 +1,58 @@
+<%# Бічна панель: категорії та фільтри каталогу (FR-3.2) — власний код %>
+<aside class="sidebar">
+  <button class="btn btn-outline-dark w-100 d-lg-none mb-3" type="button"
+          data-bs-toggle="collapse" data-bs-target="#sidebar-body"
+          aria-expanded="false" aria-controls="sidebar-body">
+    <i class="bi bi-funnel"></i> Категорії та фільтри
+  </button>
+  <div class="collapse d-lg-block" id="sidebar-body">
+    <h2 class="sidebar-title">Категорії</h2>
+    <nav class="list-group mb-4" aria-label="Категорії">
+      <%= link_to catalog_path, class: [ "list-group-item list-group-item-action", { active: category.nil? && current_page?(catalog_path) } ] do %>
+        <i class="bi bi-grid"></i> Усі телефони
+      <% end %>
+      <% Category.ordered.each do |c| %>
+        <%= link_to catalog_path(c), class: [ "list-group-item list-group-item-action", { active: c == category } ],
+                                     "aria-current": ("page" if c == category) do %>
+          <%= category_icon(c) %> <%= c.name %>
+        <% end %>
+      <% end %>
+    </nav>
+
+    <h2 class="sidebar-title">Фільтри</h2>
+    <%= form_with url: catalog_path(category), method: :get, class: "filters" do |f| %>
+      <%= f.hidden_field :q, value: params[:q] if params[:q].present? %>
+      <%= f.hidden_field :sort, value: params[:sort] if params[:sort].present? %>
+      <fieldset class="mb-3">
+        <legend>Ціна, грн</legend>
+        <div class="d-flex gap-2">
+          <%= f.number_field :price_from, value: params[:price_from], min: 0, step: 500,
+                             class: "form-control form-control-sm", placeholder: "від",
+                             "aria-label": "Ціна від" %>
+          <%= f.number_field :price_to, value: params[:price_to], min: 0, step: 500,
+                             class: "form-control form-control-sm", placeholder: "до",
+                             "aria-label": "Ціна до" %>
+        </div>
+      </fieldset>
+      <%= render "shared/check_group", name: :brand, legend: "Бренд", options: filter_brands %>
+      <%= render "shared/check_group", name: :os, legend: "Операційна система", options: filter_os %>
+      <%= render "shared/check_group", name: :storage, legend: "Вбудована пам'ять", options: filter_storage %>
+      <%= render "shared/check_group", name: :ram, legend: "Оперативна пам'ять", options: filter_ram %>
+      <fieldset class="mb-3">
+        <legend>Інше</legend>
+        <div class="form-check">
+          <%= check_box_tag :nfc, "1", params[:nfc] == "1", class: "form-check-input" %>
+          <%= label_tag :nfc, "NFC (безконтактна оплата)", class: "form-check-label" %>
+        </div>
+        <div class="form-check">
+          <%= check_box_tag :in_stock, "1", params[:in_stock] == "1", class: "form-check-input" %>
+          <%= label_tag :in_stock, "Лише в наявності", class: "form-check-label" %>
+        </div>
+      </fieldset>
+      <div class="d-grid gap-1">
+        <%= f.submit "Застосувати", name: nil, class: "btn btn-accent" %>
+        <%= link_to "Скинути фільтри", catalog_path(category), class: "btn btn-link btn-sm" %>
+      </div>
+    <% end %>
+  </div>
+</aside>

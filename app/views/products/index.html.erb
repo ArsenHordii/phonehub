@@ -1,0 +1,53 @@
+<%# Каталог із пошуком, фільтрами й сортуванням (FR-3.1, FR-3.2) — власний код %>
+<% content_for :title, @category&.name || (params[:q].present? ? "Пошук «#{params[:q]}»" : "Каталог") %>
+<div class="row g-4">
+  <div class="col-lg-3">
+    <%= render "shared/sidebar", category: @category %>
+  </div>
+  <div class="col-lg-9">
+    <nav aria-label="Навігаційний ланцюжок">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><%= link_to "Головна", root_path %></li>
+        <% if @category %>
+          <li class="breadcrumb-item"><%= link_to "Каталог", catalog_path %></li>
+          <li class="breadcrumb-item active" aria-current="page"><%= @category.name %></li>
+        <% else %>
+          <li class="breadcrumb-item active" aria-current="page">Каталог</li>
+        <% end %>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+      <div>
+        <h1 class="h3 mb-1"><%= @category&.name || "Усі телефони" %></h1>
+        <p class="text-secondary mb-0">
+          Знайдено: <%= @products.size %><%= " за запитом «#{params[:q]}»" if params[:q].present? %>
+        </p>
+      </div>
+      <%= form_with url: catalog_path(@category), method: :get,
+                    class: "d-flex align-items-center gap-2",
+                    data: { controller: "autosubmit" } do |f| %>
+        <% request.query_parameters.except("sort").each do |key, value| %>
+          <% Array(value).each do |v| %>
+            <%= hidden_field_tag(value.is_a?(Array) ? "#{key}[]" : key, v, id: nil) %>
+          <% end %>
+        <% end %>
+        <%= f.label :sort, "Сортування:", class: "text-nowrap small" %>
+        <%= f.select :sort, Product::SORTS.invert, { selected: params[:sort] },
+                     class: "form-select form-select-sm",
+                     data: { action: "autosubmit#submit" } %>
+      <% end %>
+    </div>
+
+    <% if @products.any? %>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+        <%= render partial: "products/card", collection: @products, as: :product %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <i class="bi bi-search"></i>
+        <p>За заданими умовами телефонів не знайдено.</p>
+        <%= link_to "Показати весь каталог", catalog_path, class: "btn btn-accent" %>
+      </div>
+    <% end %>
+  </div>
+</div>

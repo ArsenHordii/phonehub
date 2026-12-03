@@ -1,0 +1,28 @@
+<%# Галерея фото телефону з мініатюрами (Stimulus gallery) — власний код %>
+<div data-controller="gallery">
+  <div class="gallery-main">
+    <% if (first = product.photos.first) %>
+      <%= image_tag first.variant(:large), alt: product.name, data: { gallery_target: "main" } %>
+    <% else %>
+      <%= product_image(product) %>
+    <% end %>
+  </div>
+  <% if product.photos.size > 1 %>
+    <div class="gallery-thumbs">
+      <% product.photos.each_with_index do |photo, i| %>
+        <button type="button" class="<%= "active" if i.zero? %>"
+                data-gallery-target="thumb" data-action="gallery#show"
+                data-gallery-url-param="<%= url_for(photo.variant(:large)) %>"
+                aria-label="Фото <%= i + 1 %>">
+          <%= image_tag photo.variant(:thumb), alt: "" %>
+        </button>
+      <% end %>
+    </div>
+  <% end %>
+  <% if product.photo_credit.present? %>
+    <p class="photo-credit">
+      <i class="bi bi-camera"></i> Фото: <%= product.photo_credit %>,
+      <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a>
+    </p>
+  <% end %>
+</div>

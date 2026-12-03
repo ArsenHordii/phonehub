@@ -1,0 +1,31 @@
+<%# Підвал із контактами та джерелом фото — власний код %>
+<footer class="site-footer">
+  <div class="container-xxl py-4">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <p class="footer-logo mb-1"><i class="bi bi-phone"></i> PhoneHub</p>
+        <p class="mb-0">Інтернет-магазин мобільних телефонів. Офіційна гарантія, доставка по всій Україні.</p>
+      </div>
+      <div class="col-6 col-md-4">
+        <ul class="list-unstyled mb-0">
+          <li><%= link_to "Доставка і оплата", delivery_path %></li>
+          <li><%= link_to "Повернення та гарантія", delivery_path(anchor: "returns") %></li>
+          <li><%= link_to "Зворотний зв'язок", contacts_path %></li>
+          <li><%= link_to "Про магазин", about_path %></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4">
+        <ul class="list-unstyled mb-0">
+          <li><i class="bi bi-telephone"></i> <a href="tel:+380342000000">+380 (34) 200-00-00</a></li>
+          <li><i class="bi bi-geo-alt"></i> м. Івано-Франківськ, вул. Галицька, 7</li>
+          <li><i class="bi bi-clock"></i> Пн–Сб 9:00–20:00</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small mt-3 mb-0">
+      © PhoneHub, <%= Date.current.year %>. Навчальний проєкт. Ціни демонстраційні.
+      Фото товарів — <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a>
+      (автори та ліцензії вказано на сторінках товарів).
+    </p>
+  </div>
+</footer>

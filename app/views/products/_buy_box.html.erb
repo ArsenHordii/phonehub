@@ -1,0 +1,74 @@
+<%# Блок покупки: вибір пам'яті й кольору (Stimulus variant),
+    ціна, наявність, кошик і порівняння — власний код %>
+<div class="buy-box" data-controller="variant"
+     data-variant-variants-value="<%= variants_json(product) %>"
+     data-variant-selected-value="<%= variant.id %>">
+  <p class="text-secondary mb-1">
+    <%= link_to product.brand.name, catalog_path(brand: [ product.brand.slug ]) %>
+    · <%= product.category.name %>
+  </p>
+  <h1 class="mb-1"><%= product.name %></h1>
+  <p class="mb-3">
+    <%= stars(product.rating) %>
+    <span class="text-secondary">
+      <%= product.rating ? "#{product.rating} · " : "" %><%= product.approved_reviews.size %> відгуків
+    </span>
+  </p>
+
+  <% if product.storages.any? %>
+    <div class="mb-3">
+      <p class="option-label">Вбудована пам'ять</p>
+      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Вбудована пам'ять">
+        <% product.storages.each do |gb| %>
+          <button type="button" class="option-btn" data-variant-target="storage"
+                  data-storage="<%= gb %>" data-action="variant#pickStorage"
+                  aria-pressed="false"><%= ProductVariant.storage_label(gb) %></button>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+  <div class="mb-3">
+    <p class="option-label">Колір: <span class="fw-normal" data-variant-target="colorName"><%= variant.color %></span></p>
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Колір">
+      <% product.colors.each do |name, hex| %>
+        <button type="button" class="option-btn color-btn" data-variant-target="color"
+                data-color="<%= name %>" data-action="variant#pickColor" aria-pressed="false">
+          <span class="swatch" style="--swatch: <%= hex %>"></span><%= name %>
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="d-flex align-items-baseline flex-wrap gap-2 mb-1">
+    <p class="price-big" data-variant-target="price"><%= uah(variant.price) %></p>
+    <span class="old-price" data-variant-target="oldPrice" <%= "hidden" unless variant.discount? %>><%= uah(variant.old_price) if variant.discount? %></span>
+    <span class="badge badge-sale" data-variant-target="discount" <%= "hidden" unless variant.discount? %>><%= "−#{variant.discount_percent} %" if variant.discount? %></span>
+  </div>
+  <div class="mb-3" data-variant-target="stock"><%= stock_label(variant) %></div>
+
+  <%= form_with url: cart_items_path, class: "d-flex flex-wrap gap-2 mb-3" do |f| %>
+    <%= f.hidden_field :product_variant_id, value: variant.id, data: { variant_target: "input" } %>
+    <%= f.label :quantity, "Кількість", class: "visually-hidden" %>
+    <%= f.number_field :quantity, value: 1, min: 1, max: CartItem::MAX_QUANTITY,
+                       class: "form-control", style: "width: 5.5rem" %>
+    <%= f.button type: "submit", class: "btn btn-accent btn-lg flex-grow-1",
+                 disabled: !variant.in_stock?, data: { variant_target: "submit" } do %>
+      <i class="bi bi-cart-plus"></i> Додати в кошик
+    <% end %>
+  <% end %>
+  <% if compared?(product) %>
+    <%= link_to comparison_path, class: "btn btn-outline-dark w-100 mb-3" do %>
+      <i class="bi bi-layout-three-columns"></i> Перейти до порівняння
+    <% end %>
+  <% else %>
+    <%= button_to add_comparison_path(product_id: product.id), class: "btn btn-outline-dark w-100 mb-3" do %>
+      <i class="bi bi-layout-three-columns"></i> Додати до порівняння
+    <% end %>
+  <% end %>
+
+  <div class="delivery-note">
+    <p class="mb-1"><i class="bi bi-truck"></i>«Нова пошта» — 1–2 дні, безкоштовно від <%= uah(Order::FREE_DELIVERY_FROM) %></p>
+    <p class="mb-1"><i class="bi bi-shop"></i>Самовивіз з магазину в Івано-Франківську — сьогодні</p>
+    <p class="mb-0"><i class="bi bi-shield-check"></i>Офіційна гарантія 12 місяців, обмін протягом 14 днів</p>
+  </div>
+</div>

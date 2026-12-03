@@ -1,0 +1,49 @@
+<%# Доставка, оплата, повернення та гарантія (FR-4.5, FR-4.8) — власний код %>
+<% content_for :title, "Доставка і оплата" %>
+<h1 class="h3 mb-3">Доставка і оплата</h1>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <section class="panel mb-4">
+      <h2 class="h5"><i class="bi bi-truck text-accent"></i> Способи доставки</h2>
+      <table class="table mb-2">
+        <thead><tr><th scope="col">Спосіб</th><th scope="col">Термін</th><th scope="col" class="text-end">Вартість</th></tr></thead>
+        <tbody>
+          <% terms = { "pickup" => "у день замовлення", "nova_poshta" => "1–2 дні",
+                       "ukrposhta" => "3–5 днів", "courier" => "1 день (Івано-Франківськ)" } %>
+          <% Order::DELIVERY.each do |key, d| %>
+            <tr>
+              <td><%= d[:label] %></td>
+              <td><%= terms[key] %></td>
+              <td class="text-end"><%= d[:cost].zero? ? "безкоштовно" : uah(d[:cost]) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      <p class="mb-0 small text-secondary">
+        Доставка «Новою поштою» та «Укрпоштою» безкоштовна для замовлень від <%= uah(Order::FREE_DELIVERY_FROM) %>.
+        Вартість доставки автоматично враховується під час оформлення замовлення.
+      </p>
+    </section>
+    <section class="panel mb-4">
+      <h2 class="h5"><i class="bi bi-credit-card text-accent"></i> Способи оплати</h2>
+      <ul class="mb-0">
+        <li><strong>Карткою онлайн</strong> — Visa або Mastercard одразу після оформлення.
+          Магазин не зберігає повний номер картки та CVV.</li>
+        <li><strong>При отриманні</strong> — готівкою або карткою у відділенні, кур'єру чи в магазині.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="col-lg-5">
+    <section class="info-box mb-4" id="returns">
+      <h2 class="h5">Повернення та обмін</h2>
+      <p class="mb-0">Телефон належної якості можна повернути або обміняти протягом 14 днів
+        (Закон України «Про захист прав споживачів»), якщо збережено товарний вигляд і комплектацію.
+        Кошти за оплачене онлайн замовлення повертаються на картку протягом 3 робочих днів.</p>
+    </section>
+    <section class="info-box">
+      <h2 class="h5">Гарантія</h2>
+      <p class="mb-0">На всі телефони діє офіційна гарантія виробника 12 місяців.
+        Сервісне обслуговування — в авторизованих сервісних центрах.</p>
+    </section>
+  </div>
+</div>
