@@ -1,0 +1,32 @@
+<%# Користувачі та ролі (FR-7.4) — власний код %>
+<% content_for :title, "Користувачі — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Користувачі" } do %><% end %>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead class="table-light">
+      <tr><th scope="col">Ім'я</th><th scope="col">Email</th><th scope="col">Телефон</th>
+          <th scope="col" class="text-center">Замовлень</th><th scope="col">Зареєстровано</th><th scope="col">Роль</th></tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.name %></td>
+          <td class="small"><%= user.email_address %></td>
+          <td class="small"><%= user.phone %></td>
+          <td class="text-center"><%= user.orders_count %></td>
+          <td class="small"><%= l user.created_at.to_date %></td>
+          <td>
+            <% if Current.user.admin? && user != Current.user %>
+              <%= form_with model: [ :admin, user ], data: { controller: "autosubmit" } do |f| %>
+                <%= f.select :role, User::ROLES.invert, {}, class: "form-select form-select-sm",
+                             "aria-label": "Роль #{user.name}", data: { action: "autosubmit#submit" } %>
+              <% end %>
+            <% else %>
+              <%= user.role_label %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

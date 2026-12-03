@@ -12,7 +12,7 @@ class User < ApplicationRecord
   has_many :feedback_messages, -> { order(created_at: :desc) },
            dependent: :nullify
 
-  enum :role, { customer: 0, manager: 1, admin: 2 }
+  enum :role, { customer: 0, manager: 1, admin: 2 }, validate: true
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   normalizes :phone, with: ->(p) { p.gsub(/[^\d+]/, "") }

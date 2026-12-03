@@ -1,0 +1,70 @@
+<%# Огляд панелі керування (FR-7.1) — власний код %>
+<% content_for :title, "Панель керування" %>
+<%= render layout: "admin/nav", locals: { title: "Панель керування" } do %>
+  <span class="text-secondary"><%= Current.user.role_label.capitalize %>: <%= Current.user.name %></span>
+<% end %>
+
+<div class="row row-cols-2 row-cols-lg-5 g-3 mb-4">
+  <% [ [ "Замовлень сьогодні", @stats[:orders_today], "bi-cart-check", admin_orders_path ],
+       [ "Нові, чекають обробки", @stats[:new_orders], "bi-hourglass-split", admin_orders_path(status: "created") ],
+       [ "Оплачено за місяць", uah(@stats[:revenue_month]), "bi-cash-stack", admin_orders_path(payment: "paid") ],
+       [ "Відгуки на модерації", @stats[:pending_reviews], "bi-star-half", admin_reviews_path(filter: "pending") ],
+       [ "Звернення без відповіді", @stats[:pending_messages], "bi-envelope", admin_feedback_messages_path ] ].each do |label, value, icon, path| %>
+    <div class="col">
+      <%= link_to path, class: "stat d-block text-reset text-decoration-none" do %>
+        <i class="bi <%= icon %>"></i>
+        <div class="value"><%= value %></div>
+        <div class="small text-secondary"><%= label %></div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="panel h-100">
+      <div class="d-flex justify-content-between mb-2">
+        <h2 class="h5 mb-0">Останні замовлення</h2>
+        <%= link_to "Усі замовлення", admin_orders_path %>
+      </div>
+      <table class="table table-sm align-middle mb-0">
+        <tbody>
+          <% @recent_orders.each do |order| %>
+            <tr>
+              <td><%= link_to order.number, admin_order_path(order) %></td>
+              <td class="small"><%= order.full_name %></td>
+              <td class="text-end text-nowrap"><%= uah(order.total) %></td>
+              <td><%= status_badge(order) %></td>
+              <td><%= payment_badge(order) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="panel mb-4">
+      <h2 class="h5">Закінчуються на складі</h2>
+      <% if @low_stock.empty? %>
+        <p class="text-secondary mb-0">Усі варіанти в достатній кількості.</p>
+      <% else %>
+        <ul class="list-unstyled mb-0">
+          <% @low_stock.each do |variant| %>
+            <li class="d-flex justify-content-between gap-2 py-1 border-bottom">
+              <%= link_to variant.full_name, edit_admin_product_path(variant.product), class: "small" %>
+              <span class="badge text-bg-<%= variant.stock.zero? ? "danger" : "warning" %>"><%= variant.stock %> шт.</span>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+    <div class="panel">
+      <h2 class="h5">Найпопулярніші</h2>
+      <ol class="mb-0 ps-3">
+        <% @top_products.each do |product| %>
+          <li class="small"><%= link_to product.name, product %> — <%= product.sales_count %> продажів</li>
+        <% end %>
+      </ol>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,4 @@
+<%# Додавання телефону (FR-7.3) — власний код %>
+<% content_for :title, "Новий телефон — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Новий телефон" } do %><% end %>
+<%= render "admin/products/form", product: @product %>

@@ -23,8 +23,11 @@ class FeedbackMessage < ApplicationRecord
   scope :recent, -> { order(created_at: :desc) }
 
   # FR-6.3: відповідь менеджера бачить автор у «Моїх зверненнях»
+  # Повертає true/false; за помилки статус і час відповіді не змінюються
   def answer!(text)
-    update(reply: text, status: :answered, replied_at: Time.current)
+    return true if update(reply: text, status: :answered, replied_at: Time.current)
+    restore_attributes(%w[status replied_at])
+    false
   end
 
   def status_label = STATUSES[status]
