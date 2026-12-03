@@ -34,6 +34,11 @@ module Phonehub
     # in config/environments, which are processed later.
     #
     # config.time_zone = "Central Time (US & Canada)"
+    # Часовий пояс, мова інтерфейсу та обробник мініатюр — власний код
+    config.time_zone = "Kyiv"
+    config.i18n.default_locale = :uk
+    config.i18n.available_locales = %i[uk en]
+    config.active_storage.variant_processor = :mini_magick
     # config.eager_load_paths << Rails.root.join("extras")
 
     # Don't generate system test files.

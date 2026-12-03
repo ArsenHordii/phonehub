@@ -1,0 +1,45 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  category: one
+  brand: one
+  name: MyString
+  slug: MyString
+  description: MyText
+  os: MyString
+  screen_size: 9.99
+  display_type: MyString
+  resolution: MyString
+  processor: MyString
+  ram_gb: 1
+  main_camera_mp: 1
+  front_camera_mp: 1
+  battery_mah: 1
+  sim_count: 1
+  nfc: false
+  release_year: 1
+  min_price: 9.99
+  active: false
+  sales_count: 1
+
+two:
+  category: two
+  brand: two
+  name: MyString
+  slug: MyString
+  description: MyText
+  os: MyString
+  screen_size: 9.99
+  display_type: MyString
+  resolution: MyString
+  processor: MyString
+  ram_gb: 1
+  main_camera_mp: 1
+  front_camera_mp: 1
+  battery_mah: 1
+  sim_count: 1
+  nfc: false
+  release_year: 1
+  min_price: 9.99
+  active: false
+  sales_count: 1

@@ -1,0 +1,482 @@
+# Початкове наповнення каталогу PhoneHub: категорії, бренди,
+# телефони з характеристиками та варіантами (пам'ять + колір).
+# Ціни умовні (демонстраційні), у гривнях.
+
+categories:
+  - { slug: smartphones, name: "Смартфони", position: 1,
+      description: "Сенсорні смартфони на iOS та Android" }
+  - { slug: foldables, name: "Розкладні смартфони", position: 2,
+      description: "Смартфони з гнучким екраном: «розкладачки» та «книжки»" }
+  - { slug: feature-phones, name: "Кнопкові телефони", position: 3,
+      description: "Прості телефони з кнопковою клавіатурою та довгою автономністю" }
+
+brands:
+  - { slug: apple, name: "Apple", country: "США" }
+  - { slug: samsung, name: "Samsung", country: "Південна Корея" }
+  - { slug: google, name: "Google", country: "США" }
+  - { slug: xiaomi, name: "Xiaomi", country: "Китай" }
+  - { slug: nothing, name: "Nothing", country: "Велика Британія" }
+  - { slug: motorola, name: "Motorola", country: "США" }
+  - { slug: sony, name: "Sony", country: "Японія" }
+  - { slug: nokia, name: "Nokia", country: "Фінляндія" }
+
+products:
+  - name: "Apple iPhone 15 Pro"
+    category: smartphones
+    brand: apple
+    os: iOS
+    screen_size: 6.1
+    display_type: "Super Retina XDR OLED, 120 Гц"
+    resolution: "2556×1179"
+    processor: "Apple A17 Pro"
+    ram_gb: 8
+    main_camera_mp: 48
+    front_camera_mp: 12
+    battery_mah: 3274
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 41
+    description: >-
+      Титановий корпус, чип A17 Pro і потрійна камера з 48-мегапіксельним
+      основним модулем та 3-кратним оптичним зумом. Кнопка дії замість
+      перемикача беззвучного режиму та роз'єм USB-C зі швидкістю USB 3.
+    photos: [iphone-15-pro-1.jpg]
+    variants:
+      - { storage_gb: 128, color: "Чорний титан", color_hex: "#3c3c3d", price: 41999, old_price: 45999, stock: 6 }
+      - { storage_gb: 256, color: "Натуральний титан", color_hex: "#bab4a9", price: 46999, stock: 4 }
+      - { storage_gb: 256, color: "Синій титан", color_hex: "#3f4a5a", price: 46999, stock: 3 }
+      - { storage_gb: 512, color: "Натуральний титан", color_hex: "#bab4a9", price: 55999, stock: 2 }
+      - { storage_gb: 1024, color: "Чорний титан", color_hex: "#3c3c3d", price: 64999, stock: 0 }
+
+  - name: "Apple iPhone 15"
+    category: smartphones
+    brand: apple
+    os: iOS
+    screen_size: 6.1
+    display_type: "Super Retina XDR OLED"
+    resolution: "2556×1179"
+    processor: "Apple A16 Bionic"
+    ram_gb: 6
+    main_camera_mp: 48
+    front_camera_mp: 12
+    battery_mah: 3349
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 57
+    description: >-
+      Dynamic Island, основна камера 48 Мп з дворазовим «оптичним» кадруванням
+      і матове кольорове скло задньої панелі. Перший базовий iPhone із
+      роз'ємом USB-C.
+    photos: [iphone-15-1.jpg]
+    variants:
+      - { storage_gb: 128, color: "Рожевий", color_hex: "#f2d5d7", price: 31999, old_price: 34999, stock: 8 }
+      - { storage_gb: 128, color: "Зелений", color_hex: "#cad4c5", price: 31999, stock: 5 }
+      - { storage_gb: 256, color: "Блакитний", color_hex: "#d4e1e8", price: 36999, stock: 4 }
+      - { storage_gb: 256, color: "Чорний", color_hex: "#35393b", price: 36999, stock: 3 }
+      - { storage_gb: 512, color: "Жовтий", color_hex: "#f5e9c4", price: 45999, stock: 1 }
+
+  - name: "Apple iPhone 14"
+    category: smartphones
+    brand: apple
+    os: iOS
+    screen_size: 6.1
+    display_type: "Super Retina XDR OLED"
+    resolution: "2532×1170"
+    processor: "Apple A15 Bionic"
+    ram_gb: 6
+    main_camera_mp: 12
+    front_camera_mp: 12
+    battery_mah: 3279
+    sim_count: 2
+    nfc: true
+    release_year: 2022
+    sales_count: 33
+    description: >-
+      Надійний iPhone з алюмінієвою рамкою, режимом «Кіно» для відео
+      та функцією виявлення аварій. Оптимальний вибір за ціною серед
+      актуальних моделей Apple.
+    photos: [iphone-14-1.jpg]
+    variants:
+      - { storage_gb: 128, color: "Червоний (PRODUCT)RED", color_hex: "#ba0c2e", price: 25999, old_price: 28999, stock: 7 }
+      - { storage_gb: 128, color: "Синій", color_hex: "#a0b4c7", price: 25999, stock: 3 }
+      - { storage_gb: 256, color: "Темна ніч", color_hex: "#232a31", price: 29999, stock: 2 }
+
+  - name: "Samsung Galaxy S24 Ultra"
+    category: smartphones
+    brand: samsung
+    os: Android
+    screen_size: 6.8
+    display_type: "Dynamic AMOLED 2X, 120 Гц"
+    resolution: "3120×1440"
+    processor: "Snapdragon 8 Gen 3 for Galaxy"
+    ram_gb: 12
+    main_camera_mp: 200
+    front_camera_mp: 12
+    battery_mah: 5000
+    sim_count: 2
+    nfc: true
+    release_year: 2024
+    sales_count: 38
+    description: >-
+      Флагман у титановому корпусі з вбудованим пером S Pen, камерою 200 Мп
+      і 5-кратним оптичним зумом. Функції Galaxy AI: перекладач дзвінків,
+      «Обведи й шукай» та редагування фото.
+    photos: [galaxy-s24-ultra-1.jpg, galaxy-s24-ultra-2.jpg]
+    variants:
+      - { storage_gb: 256, color: "Сірий титан", color_hex: "#8c8a85", price: 49999, old_price: 56999, stock: 5 }
+      - { storage_gb: 256, color: "Чорний титан", color_hex: "#3b3b3b", price: 49999, stock: 4 }
+      - { storage_gb: 512, color: "Фіолетовий титан", color_hex: "#4b4453", price: 55999, stock: 2 }
+      - { storage_gb: 1024, color: "Сірий титан", color_hex: "#8c8a85", price: 65999, stock: 1 }
+
+  - name: "Samsung Galaxy S23"
+    category: smartphones
+    brand: samsung
+    os: Android
+    screen_size: 6.1
+    display_type: "Dynamic AMOLED 2X, 120 Гц"
+    resolution: "2340×1080"
+    processor: "Snapdragon 8 Gen 2 for Galaxy"
+    ram_gb: 8
+    main_camera_mp: 50
+    front_camera_mp: 12
+    battery_mah: 3900
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 29
+    description: >-
+      Компактний флагман, який зручно тримати однією рукою: яскравий
+      екран 120 Гц, потрійна камера з телеоб'єктивом і захисне скло
+      Gorilla Glass Victus 2 з обох боків.
+    photos: [galaxy-s23-1.jpg]
+    variants:
+      - { storage_gb: 128, color: "Лавандовий", color_hex: "#d9cfe6", price: 24999, old_price: 29999, stock: 6 }
+      - { storage_gb: 256, color: "Кремовий", color_hex: "#efe9dc", price: 27999, stock: 4 }
+      - { storage_gb: 256, color: "Зелений", color_hex: "#8f9e8b", price: 27999, stock: 0 }
+
+  - name: "Samsung Galaxy A54 5G"
+    category: smartphones
+    brand: samsung
+    os: Android
+    screen_size: 6.4
+    display_type: "Super AMOLED, 120 Гц"
+    resolution: "2340×1080"
+    processor: "Exynos 1380"
+    ram_gb: 8
+    main_camera_mp: 50
+    front_camera_mp: 32
+    battery_mah: 5000
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 64
+    description: >-
+      Популярний смартфон середнього класу зі скляною задньою панеллю,
+      захистом від води IP67 та оптичною стабілізацією основної камери.
+      Чотири роки оновлень Android.
+    photos: [galaxy-a54-1.jpg, galaxy-a54-2.jpg]
+    variants:
+      - { storage_gb: 128, color: "Білий", color_hex: "#f1f1ef", price: 12999, old_price: 14999, stock: 12 }
+      - { storage_gb: 256, color: "Графітовий", color_hex: "#3b3d40", price: 14499, stock: 7 }
+      - { storage_gb: 256, color: "Лаймовий", color_hex: "#d9e6a5", price: 14499, stock: 5 }
+
+  - name: "Samsung Galaxy Z Flip5"
+    category: foldables
+    brand: samsung
+    os: Android
+    screen_size: 6.7
+    display_type: "Dynamic AMOLED 2X, 120 Гц"
+    resolution: "2640×1080"
+    processor: "Snapdragon 8 Gen 2 for Galaxy"
+    ram_gb: 8
+    main_camera_mp: 12
+    front_camera_mp: 10
+    battery_mah: 3700
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 17
+    description: >-
+      Розкладачка з великим зовнішнім екраном Flex Window 3,4″, на якому
+      працюють віджети й повідомлення. Шарнір нового типу дозволяє
+      складати смартфон без зазору.
+    photos: [galaxy-z-flip5-1.jpg, galaxy-z-flip5-2.jpg]
+    variants:
+      - { storage_gb: 256, color: "Графітовий", color_hex: "#4a4a4c", price: 32999, old_price: 39999, stock: 4 }
+      - { storage_gb: 256, color: "М'ятний", color_hex: "#cfe3d6", price: 32999, stock: 3 }
+      - { storage_gb: 512, color: "Лавандовий", color_hex: "#d9cfe6", price: 36999, stock: 2 }
+
+  - name: "Samsung Galaxy Z Fold5"
+    category: foldables
+    brand: samsung
+    os: Android
+    screen_size: 7.6
+    display_type: "Dynamic AMOLED 2X, 120 Гц"
+    resolution: "2176×1812"
+    processor: "Snapdragon 8 Gen 2 for Galaxy"
+    ram_gb: 12
+    main_camera_mp: 50
+    front_camera_mp: 10
+    battery_mah: 4400
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 9
+    description: >-
+      Смартфон-книжка з внутрішнім екраном 7,6″ для роботи з кількома
+      застосунками одночасно та зовнішнім екраном 6,2″ для звичних
+      завдань. Підтримує перо S Pen Fold Edition.
+    photos: [galaxy-z-fold5-1.jpg, galaxy-z-fold5-2.jpg]
+    variants:
+      - { storage_gb: 256, color: "Крижаний синій", color_hex: "#bfd1e0", price: 54999, old_price: 64999, stock: 2 }
+      - { storage_gb: 512, color: "Чорний", color_hex: "#2b2b2d", price: 59999, stock: 2 }
+      - { storage_gb: 1024, color: "Кремовий", color_hex: "#efe9dc", price: 69999, stock: 0 }
+
+  - name: "Google Pixel 8 Pro"
+    category: smartphones
+    brand: google
+    os: Android
+    screen_size: 6.7
+    display_type: "LTPO OLED, 120 Гц"
+    resolution: "2992×1344"
+    processor: "Google Tensor G3"
+    ram_gb: 12
+    main_camera_mp: 50
+    front_camera_mp: 10
+    battery_mah: 5050
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 14
+    description: >-
+      «Чистий» Android із семирічною підтримкою оновлень, камера з
+      обробкою на базі штучного інтелекту (Magic Editor, Best Take)
+      та вбудований термометр.
+    photos: [pixel-8-pro-1.jpg, pixel-8-pro-2.jpg]
+    variants:
+      - { storage_gb: 128, color: "Блакитний", color_hex: "#8fb8e0", price: 33999, old_price: 38999, stock: 3 }
+      - { storage_gb: 256, color: "Обсидіан", color_hex: "#2a2b2e", price: 37999, stock: 3 }
+      - { storage_gb: 256, color: "Порцеляновий", color_hex: "#ece6dc", price: 37999, stock: 2 }
+
+  - name: "Google Pixel 7a"
+    category: smartphones
+    brand: google
+    os: Android
+    screen_size: 6.1
+    display_type: "OLED, 90 Гц"
+    resolution: "2400×1080"
+    processor: "Google Tensor G2"
+    ram_gb: 8
+    main_camera_mp: 64
+    front_camera_mp: 13
+    battery_mah: 4385
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 22
+    description: >-
+      Доступний Pixel з флагманським процесором Tensor G2, бездротовою
+      зарядкою та фірмовою обробкою фото Google: нічний режим і «Магічна
+      гумка».
+    photos: [pixel-7a-1.jpg, pixel-7a-2.jpg]
+    variants:
+      - { storage_gb: 128, color: "Білий", color_hex: "#f2f1ec", price: 15999, old_price: 18999, stock: 6 }
+      - { storage_gb: 128, color: "Графітовий", color_hex: "#3e3f41", price: 15999, stock: 5 }
+      - { storage_gb: 128, color: "Блакитний", color_hex: "#b4c8d8", price: 15999, stock: 2 }
+
+  - name: "Xiaomi 14"
+    category: smartphones
+    brand: xiaomi
+    os: Android
+    screen_size: 6.36
+    display_type: "LTPO OLED, 120 Гц"
+    resolution: "2670×1200"
+    processor: "Snapdragon 8 Gen 3"
+    ram_gb: 12
+    main_camera_mp: 50
+    front_camera_mp: 32
+    battery_mah: 4610
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 18
+    description: >-
+      Компактний флагман із камерою, розробленою спільно з Leica, та
+      швидкою зарядкою 90 Вт. Працює на оболонці HyperOS.
+    photos: [xiaomi-14-1.jpg, xiaomi-14-2.jpg]
+    variants:
+      - { storage_gb: 256, color: "Чорний", color_hex: "#1f1f21", price: 31999, stock: 5 }
+      - { storage_gb: 512, color: "Нефритовий", color_hex: "#7c9c8c", price: 34999, stock: 3 }
+      - { storage_gb: 512, color: "Білий", color_hex: "#f4f4f2", price: 34999, stock: 2 }
+
+  - name: "Xiaomi Redmi Note 14 Pro+ 5G"
+    category: smartphones
+    brand: xiaomi
+    os: Android
+    screen_size: 6.67
+    display_type: "AMOLED, 120 Гц"
+    resolution: "2712×1220"
+    processor: "Snapdragon 7s Gen 3"
+    ram_gb: 8
+    main_camera_mp: 200
+    front_camera_mp: 20
+    battery_mah: 5110
+    sim_count: 2
+    nfc: true
+    release_year: 2025
+    sales_count: 47
+    description: >-
+      Камера 200 Мп, вигнутий AMOLED-екран і захист IP68 за ціною
+      середнього класу. Зарядка 120 Вт заряджає акумулятор приблизно
+      за 20 хвилин.
+    photos: [redmi-note-14-pro-plus-1.jpg]
+    variants:
+      - { storage_gb: 256, color: "Чорний", color_hex: "#232325", price: 15999, old_price: 17999, stock: 9 }
+      - { storage_gb: 256, color: "Блакитний", color_hex: "#aac4dc", price: 15999, stock: 6 }
+      - { storage_gb: 512, color: "Лавандовий", color_hex: "#c3b5d9", price: 17999, stock: 4 }
+
+  - name: "Nothing Phone (2)"
+    category: smartphones
+    brand: nothing
+    os: Android
+    screen_size: 6.7
+    display_type: "LTPO OLED, 120 Гц"
+    resolution: "2412×1080"
+    processor: "Snapdragon 8+ Gen 1"
+    ram_gb: 12
+    main_camera_mp: 50
+    front_camera_mp: 32
+    battery_mah: 4700
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 12
+    description: >-
+      Прозора задня панель зі світлодіодним інтерфейсом Glyph, який
+      показує сповіщення, таймери та рівень заряду. Мінімалістична
+      оболонка Nothing OS.
+    photos: [nothing-phone-2-1.jpg, nothing-phone-2-2.jpg]
+    variants:
+      - { storage_gb: 256, color: "Темно-сірий", color_hex: "#4a4b4d", price: 21999, old_price: 25999, stock: 4 }
+      - { storage_gb: 512, color: "Білий", color_hex: "#f0f0f0", price: 24999, stock: 2 }
+
+  - name: "Motorola razr 40"
+    category: foldables
+    brand: motorola
+    os: Android
+    screen_size: 6.9
+    display_type: "pOLED, 144 Гц"
+    resolution: "2640×1080"
+    processor: "Snapdragon 7 Gen 1"
+    ram_gb: 8
+    main_camera_mp: 64
+    front_camera_mp: 32
+    battery_mah: 4200
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 8
+    description: >-
+      Доступна розкладачка з великим екраном 6,9″ та задньою панеллю
+      з еко-шкіри. Найбільший акумулятор серед «розкладачок» свого
+      покоління.
+    photos: [razr-40-1.jpg, razr-40-2.jpg]
+    variants:
+      - { storage_gb: 256, color: "Шавлієвий", color_hex: "#a3ab95", price: 21999, old_price: 26999, stock: 3 }
+      - { storage_gb: 256, color: "Ванільний", color_hex: "#efe3c8", price: 21999, stock: 3 }
+      - { storage_gb: 256, color: "Бузковий", color_hex: "#c6b4d6", price: 21999, stock: 0 }
+
+  - name: "Sony Xperia 1 V"
+    category: smartphones
+    brand: sony
+    os: Android
+    screen_size: 6.5
+    display_type: "OLED 4K, 120 Гц"
+    resolution: "3840×1644"
+    processor: "Snapdragon 8 Gen 2"
+    ram_gb: 12
+    main_camera_mp: 48
+    front_camera_mp: 12
+    battery_mah: 5000
+    sim_count: 2
+    nfc: true
+    release_year: 2023
+    sales_count: 5
+    description: >-
+      Смартфон для фото- та відеозйомки з 4K-екраном формату 21:9,
+      фізичною кнопкою затвора, роз'ємом 3,5 мм і слотом microSD.
+    photos: [xperia-1-v-1.jpg, xperia-1-v-2.jpg]
+    variants:
+      - { storage_gb: 256, color: "Чорний", color_hex: "#1e1e1e", price: 42999, stock: 2 }
+      - { storage_gb: 256, color: "Хакі", color_hex: "#5b6150", price: 42999, stock: 1 }
+      - { storage_gb: 512, color: "Сріблястий", color_hex: "#c9c9c9", price: 47999, stock: 1 }
+
+  - name: "Nokia 3310 (2017)"
+    category: feature-phones
+    brand: nokia
+    os: "Інша"
+    screen_size: 2.4
+    display_type: "TFT"
+    resolution: "320×240"
+    processor: "MediaTek MT6260A"
+    main_camera_mp: 2
+    battery_mah: 1200
+    sim_count: 2
+    nfc: false
+    release_year: 2017
+    sales_count: 26
+    description: >-
+      Оновлена легенда: до місяця роботи в режимі очікування, гра «Змійка»,
+      FM-радіо та ліхтарик. Слот для карти пам'яті microSD до 32 ГБ.
+    photos: [nokia-3310-1.jpg, nokia-3310-2.jpg, nokia-3310-3.jpg]
+    variants:
+      - { color: "Червоний", color_hex: "#c8102e", price: 1999, stock: 10 }
+      - { color: "Темно-синій", color_hex: "#1f2a44", price: 1999, stock: 8 }
+      - { color: "Сірий", color_hex: "#9a9a9a", price: 1999, stock: 6 }
+      - { color: "Жовтий", color_hex: "#f2c500", price: 1999, stock: 0 }
+
+  - name: "Nokia 8110 4G"
+    category: feature-phones
+    brand: nokia
+    os: KaiOS
+    screen_size: 2.45
+    display_type: "TFT"
+    resolution: "320×240"
+    processor: "Qualcomm 205"
+    main_camera_mp: 2
+    battery_mah: 1500
+    sim_count: 2
+    nfc: false
+    release_year: 2018
+    sales_count: 11
+    description: >-
+      «Банан» із висувною кришкою, підтримкою 4G, Wi-Fi та точки доступу.
+      Операційна система KaiOS з Google Maps, YouTube і WhatsApp.
+    photos: [nokia-8110-4g-1.jpg]
+    variants:
+      - { storage_gb: 4, color: "Жовтий", color_hex: "#f7e600", price: 2799, stock: 5 }
+      - { storage_gb: 4, color: "Чорний", color_hex: "#1a1a1a", price: 2799, stock: 4 }
+
+  - name: "Nokia 105 (2019)"
+    category: feature-phones
+    brand: nokia
+    os: "Інша"
+    screen_size: 1.77
+    display_type: "TFT"
+    resolution: "160×120"
+    battery_mah: 800
+    sim_count: 2
+    nfc: false
+    release_year: 2019
+    sales_count: 35
+    description: >-
+      Найпростіший телефон для дзвінків і SMS: тиждень роботи без
+      підзарядки, FM-радіо, ліхтарик та міцний корпус. Добре підходить
+      як запасний телефон.
+    photos: [nokia-105-1.jpg]
+    variants:
+      - { color: "Чорний", color_hex: "#1b1b1b", price: 899, old_price: 999, stock: 20 }
+      - { color: "Синій", color_hex: "#2c5aa0", price: 899, stock: 15 }
+      - { color: "Рожевий", color_hex: "#e7a3b6", price: 899, stock: 7 }
