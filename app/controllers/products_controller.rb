@@ -28,6 +28,7 @@ class ProductsController < ApplicationController
                @product.default_variant
     @reviews = @product.approved_reviews.includes(:user)
     @review = @product.reviews.new
+    @tab = params[:tab].presence_in(%w[description specs reviews]) || "description"
     @similar = Product.active.where(category: @product.category)
                       .where.not(id: @product.id)
                       .includes(:brand, :variants, :approved_reviews,

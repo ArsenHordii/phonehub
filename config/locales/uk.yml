@@ -53,6 +53,7 @@ uk:
       invalid_image: "— допускаються JPEG, PNG або WebP до 5 МБ"
       expired: "— строк дії картки минув"
       declined: "Банк відхилив платіж. Спробуйте іншу картку"
+      wrong: "введено неправильно"
   activerecord:
     models:
       product: "Телефон"
@@ -65,6 +66,7 @@ uk:
         password: "Пароль"
         password_confirmation: "Підтвердження пароля"
         role: "Роль"
+        current_password: "Поточний пароль"
       category:
         name: "Назва"
         slug: "Адреса (slug)"

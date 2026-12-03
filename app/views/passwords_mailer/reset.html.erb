@@ -1,4 +1,7 @@
+<%# Згенеровано: bin/rails generate authentication; текст — власний код %>
+<p>Вітаємо, <%= @user.name %>!</p>
 <p>
-  You can reset your password within the next 15 minutes on
-  <%= link_to "this password reset page", edit_password_url(@user.password_reset_token) %>.
+  Щоб задати новий пароль для PhoneHub, перейдіть
+  <%= link_to "за цим посиланням", edit_password_url(@user.password_reset_token) %>
+  протягом 15 хвилин. Якщо ви не надсилали запит, просто проігноруйте цей лист.
 </p>

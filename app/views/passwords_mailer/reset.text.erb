@@ -1,2 +1,4 @@
-You can reset your password within the next 15 minutes on this password reset page:
+<%# Згенеровано: bin/rails generate authentication; текст — власний код %>
+Вітаємо, <%= @user.name %>!
+Щоб задати новий пароль для PhoneHub, перейдіть за посиланням протягом 15 хвилин:
 <%= edit_password_url(@user.password_reset_token) %>

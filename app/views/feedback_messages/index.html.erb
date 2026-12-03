@@ -1,0 +1,26 @@
+<%# «Мої звернення» з відповідями менеджера (FR-6.3) — власний код %>
+<% content_for :title, "Мої звернення" %>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <h1 class="h3 mb-0">Мої звернення</h1>
+  <%= link_to contacts_path, class: "btn btn-accent" do %><i class="bi bi-plus-lg"></i> Нове звернення<% end %>
+</div>
+<% if @messages.empty? %>
+  <div class="empty-state"><i class="bi bi-chat-left-text"></i><p>Ви ще не надсилали звернень.</p></div>
+<% else %>
+  <% @messages.each do |message| %>
+    <article class="panel mb-3">
+      <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+        <strong><%= message.subject %></strong>
+        <span class="small text-secondary"><%= l message.created_at %> ·
+          <span class="badge text-bg-<%= message.answered? ? "success" : "warning" %>"><%= message.status_label %></span></span>
+      </div>
+      <p class="mb-0"><%= message.body %></p>
+      <% if message.answered? %>
+        <div class="info-box mt-3">
+          <p class="small text-secondary mb-1">Відповідь менеджера, <%= l message.replied_at %></p>
+          <p class="mb-0"><%= message.reply %></p>
+        </div>
+      <% end %>
+    </article>
+  <% end %>
+<% end %>

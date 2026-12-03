@@ -53,7 +53,7 @@ a:hover { text-decoration: underline; }
 .sidebar-title { font-size: .8rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: .07em; color: var(--ph-muted); margin-bottom: .6rem; }
 .sidebar .list-group-item { display: flex; align-items: center; gap: .5rem; }
-.sidebar .list-group-item.active { background: var(--ph-accent); border-color: var(--ph-accent); }
+.list-group-item.active { background: var(--ph-accent); border-color: var(--ph-accent); }
 .filters { background: #fff; border: 1px solid var(--ph-line); border-radius: .6rem; padding: 1rem; }
 .filters legend { font-size: .95rem; font-weight: 600; margin-bottom: .3rem; }
 .filters .chips { display: flex; flex-wrap: wrap; gap: .35rem; }

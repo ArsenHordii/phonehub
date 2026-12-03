@@ -1,0 +1,30 @@
+<%# Сторінка «Відгуки»: схвалені відгуки покупців (FR-5.3) — власний код %>
+<% content_for :title, "Відгуки" %>
+<div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+  <h1 class="h3 mb-0">Відгуки покупців</h1>
+  <% if @average %>
+    <p class="mb-0">Середня оцінка: <%= stars(@average) %> <strong><%= decimal(@average) %></strong>
+      (<%= plural(@reviews.size, "відгук", "відгуки", "відгуків") %>)</p>
+  <% end %>
+</div>
+<% if @reviews.empty? %>
+  <div class="empty-state"><i class="bi bi-chat-square-text"></i><p>Відгуків поки немає.</p></div>
+<% else %>
+  <div class="row row-cols-1 row-cols-md-2 g-3">
+    <% @reviews.each do |review| %>
+      <div class="col">
+        <article class="panel h-100 d-flex gap-3">
+          <%= link_to review.product, tabindex: -1, "aria-hidden": true do %>
+            <%= product_image(review.product, :thumb, alt: "", class: "thumb-sm") %>
+          <% end %>
+          <div>
+            <p class="mb-1"><strong><%= review.user.name %></strong> <%= stars(review.rating) %>
+              <span class="text-secondary small"><%= l review.created_at.to_date %></span></p>
+            <p class="small mb-2"><%= link_to review.product.name, review.product %></p>
+            <p class="mb-0"><%= review.body %></p>
+          </div>
+        </article>
+      </div>
+    <% end %>
+  </div>
+<% end %>
