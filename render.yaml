@@ -2,6 +2,8 @@
 # Застосунок збирається з Dockerfile; Thruster слухає порт 10000,
 # Puma — внутрішній порт 3000. SQLite і фото зберігаються на
 # тимчасовому диску, тому демо-дані відновлюються при кожному запуску.
+# SECRET_KEY_BASE і пароль демо-акаунтів (SEED_PASSWORD) Render
+# генерує сам; пароль видно в Environment сервісу.
 services:
   - type: web
     name: phonehub
@@ -16,6 +18,4 @@ services:
       - key: SECRET_KEY_BASE
         generateValue: true
       - key: SEED_PASSWORD
-        sync: false
-      - key: APP_HOST
-        value: phonehub.onrender.com
+        generateValue: true
