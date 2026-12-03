@@ -47,6 +47,9 @@ a:hover { text-decoration: underline; }
 .main-menu { border-top: 1px solid var(--ph-line); }
 .main-menu .nav-link { color: var(--ph-ink); font-weight: 600; padding: .65rem .9rem !important; white-space: nowrap; }
 .main-menu .nav-link.active { box-shadow: inset 0 -3px 0 var(--ph-accent); }
+@media (max-width: 1199.98px) { /* меню згорнуте у вертикальний список */
+  .main-menu .nav-link.active { box-shadow: inset 3px 0 0 var(--ph-accent); }
+}
 .dropdown-menu form { margin: 0; }
 
 /* Бічна панель і фільтри */
