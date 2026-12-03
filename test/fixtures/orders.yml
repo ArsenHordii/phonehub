@@ -1,41 +1,16 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  user: one
-  number: MyString
-  status: 1
-  full_name: MyString
-  phone: MyString
-  email: MyString
-  delivery_method: 1
-  city: MyString
-  delivery_address: MyString
-  delivery_cost: 9.99
-  payment_method: 1
-  payment_status: 1
-  paid_at: 2026-12-03 21:04:27
-  card_last4: MyString
-  card_brand: MyString
-  items_total: 9.99
-  total: 9.99
-  comment: MyText
-
-two:
-  user: two
-  number: MyString
-  status: 1
-  full_name: MyString
-  phone: MyString
-  email: MyString
-  delivery_method: 1
-  city: MyString
-  delivery_address: MyString
-  delivery_cost: 9.99
-  payment_method: 1
-  payment_status: 1
-  paid_at: 2026-12-03 21:04:27
-  card_last4: MyString
-  card_brand: MyString
-  items_total: 9.99
-  total: 9.99
-  comment: MyText
+# Тестові дані: виконане замовлення Олени (iPhone 15) — власний код
+olena_completed:
+  user: olena
+  number: PH-000001
+  status: completed
+  full_name: Олена Коваль
+  phone: "+380633334455"
+  email: olena@phonehub.test
+  delivery_method: nova_poshta
+  city: Київ
+  delivery_address: Відділення № 25
+  payment_method: cash
+  payment_status: paid
+  items_total: 31999
+  delivery_cost: 0
+  total: 31999

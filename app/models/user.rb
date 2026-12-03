@@ -5,6 +5,8 @@ class User < ApplicationRecord
             "admin" => "адміністратор" }.freeze
 
   has_secure_password
+  # Поле форми зміни пароля в профілі (не зберігається в БД)
+  attr_accessor :current_password
   has_many :sessions, dependent: :destroy
   has_one :cart, dependent: :destroy
   has_many :orders, -> { order(created_at: :desc) }, dependent: :nullify
@@ -24,7 +26,7 @@ class User < ApplicationRecord
                     format: { with: /\A\+?\d{10,13}\z/, allow_blank: true }
   # FR-1.3: щонайменше 8 символів, літери та цифри
   validates :password, length: { minimum: 8 },
-                       format: { with: /\A(?=.*\p{L})(?=.*\d)/,
+                       format: { with: /\A(?=.*\p{L})(?=.*\d).*\z/m,
                                  message: :letters_and_digits },
                        allow_nil: true
 

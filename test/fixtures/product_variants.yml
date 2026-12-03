@@ -1,21 +1,43 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Тестові дані: варіанти (пам'ять + колір, ціна, залишок) — власний код
+iphone_128:
+  product: iphone
+  storage_gb: 128
+  color: Чорний
+  color_hex: "#222222"
+  price: 31999
+  old_price: 34999
+  stock: 5
+  sku: PH-IPH15128
 
-one:
-  product: one
-  storage_gb: 1
-  color: MyString
-  color_hex: MyString
-  price: 9.99
-  old_price: 9.99
-  stock: 1
-  sku: MyString
+iphone_256:
+  product: iphone
+  storage_gb: 256
+  color: Чорний
+  color_hex: "#222222"
+  price: 36999
+  stock: 2
+  sku: PH-IPH15256
 
-two:
-  product: two
-  storage_gb: 1
-  color: MyString
-  color_hex: MyString
-  price: 9.99
-  old_price: 9.99
+galaxy_128:
+  product: galaxy
+  storage_gb: 128
+  color: Білий
+  color_hex: "#f4f4f4"
+  price: 12999
+  stock: 10
+  sku: PH-GALA54128
+
+nokia_black:
+  product: nokia
+  color: Чорний
+  price: 899
   stock: 1
-  sku: MyString
+  sku: PH-NOK105BLK
+
+hidden_gray:
+  product: hidden
+  storage_gb: 128
+  color: Сірий
+  price: 5000
+  stock: 3
+  sku: PH-GALS10128
