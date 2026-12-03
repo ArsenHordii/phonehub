@@ -10,9 +10,9 @@
   <h1 class="mb-1"><%= product.name %></h1>
   <p class="mb-3">
     <%= stars(product.rating) %>
-    <span class="text-secondary">
+    <%= link_to product_path(product, tab: "reviews", anchor: "tabs"), class: "text-secondary" do %>
       <%= product.rating ? "#{decimal(product.rating)} · " : "" %><%= plural(product.approved_reviews.size, "відгук", "відгуки", "відгуків") %>
-    </span>
+    <% end %>
   </p>
 
   <% if product.storages.any? %>

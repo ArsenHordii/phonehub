@@ -1,8 +1,11 @@
-<h1>Forgot your password?</h1>
-
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
-
-<%= form_with url: passwords_path do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.submit "Email reset instructions" %>
-<% end %>
+<%# Згенеровано: bin/rails generate authentication;
+    розмітка Bootstrap і тексти — власний код %>
+<% content_for :title, "Відновлення пароля" %>
+<div class="auth-card card mx-auto"><div class="card-body p-4">
+  <h1 class="h4 mb-3">Забули пароль?</h1>
+  <p class="small text-secondary">Вкажіть email — ми надішлемо посилання для зміни пароля.</p>
+  <%= form_with url: passwords_path do |form| %>
+    <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "name@example.com", value: params[:email_address], class: "form-control mb-3", "aria-label": "Email" %>
+    <%= form.submit "Надіслати посилання", class: "btn btn-accent w-100" %>
+  <% end %>
+</div></div>

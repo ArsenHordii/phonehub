@@ -1,0 +1,47 @@
+<%# Профіль покупця: контакти та зміна пароля (FR-1.4) — власний код %>
+<% content_for :title, "Профіль" %>
+<div class="row g-4">
+  <div class="col-lg-3">
+    <div class="list-group">
+      <%= link_to edit_profile_path, class: "list-group-item list-group-item-action active" do %><i class="bi bi-gear"></i> Профіль<% end %>
+      <%= link_to orders_path, class: "list-group-item list-group-item-action" do %><i class="bi bi-bag"></i> Мої замовлення<% end %>
+      <%= link_to feedback_messages_path, class: "list-group-item list-group-item-action" do %><i class="bi bi-chat-left-text"></i> Мої звернення<% end %>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <h1 class="h3 mb-3">Профіль</h1>
+    <%= form_with model: @user, url: profile_path, method: :patch, class: "panel" do |f| %>
+      <% [ [ :name, "Ім'я та прізвище", :text_field, "name" ],
+           [ :email_address, "Email", :email_field, "username" ],
+           [ :phone, "Телефон", :telephone_field, "tel" ] ].each do |attr, label, field, auto| %>
+        <div class="mb-3">
+          <%= f.label attr, label, class: "form-label" %>
+          <%= f.public_send field, attr, class: "form-control #{invalid_class(@user, attr)}", autocomplete: auto %>
+          <%= field_error(@user, attr) %>
+        </div>
+      <% end %>
+      <h2 class="h6 mt-4">Зміна пароля</h2>
+      <p class="form-text mt-0">Залиште поля порожніми, якщо не хочете змінювати пароль.</p>
+      <div class="mb-3">
+        <%= label_tag "user_current_password", "Поточний пароль", class: "form-label" %>
+        <%= password_field_tag "user[current_password]", nil, id: "user_current_password",
+                               autocomplete: "current-password",
+                               class: "form-control #{invalid_class(@user, :current_password)}" %>
+        <%= field_error(@user, :current_password) %>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <%= f.label :password, "Новий пароль", class: "form-label" %>
+          <%= f.password_field :password, autocomplete: "new-password", class: "form-control #{invalid_class(@user, :password)}" %>
+          <%= field_error(@user, :password) %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :password_confirmation, "Повторіть пароль", class: "form-label" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control #{invalid_class(@user, :password_confirmation)}" %>
+          <%= field_error(@user, :password_confirmation) %>
+        </div>
+      </div>
+      <%= f.submit "Зберегти зміни", class: "btn btn-accent" %>
+    <% end %>
+  </div>
+</div>

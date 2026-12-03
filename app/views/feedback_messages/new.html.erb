@@ -1,0 +1,46 @@
+<%# Контакти та форма зворотного зв'язку (FR-6.1) — власний код %>
+<% content_for :title, "Контакти" %>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <h1 class="h3 mb-3">Контакти</h1>
+    <ul class="contacts list-unstyled">
+      <li><i class="bi bi-telephone"></i><a href="tel:+380342000000">+380 (34) 200-00-00</a></li>
+      <li><i class="bi bi-envelope"></i>support@phonehub.test</li>
+      <li><i class="bi bi-geo-alt"></i>м. Івано-Франківськ, вул. Галицька, 7</li>
+      <li><i class="bi bi-clock"></i>Пн–Сб 9:00–20:00</li>
+    </ul>
+    <div class="info-box">
+      <p class="mb-0">Відповідаємо на звернення протягом робочого дня. Зареєстровані покупці бачать
+        відповідь менеджера в розділі «Мої звернення».</p>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <%= form_with model: @message, class: "panel" do |f| %>
+      <h2 class="h5 mb-3">Напишіть нам</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <%= f.label :name, "Ім'я", class: "form-label" %>
+          <%= f.text_field :name, class: "form-control #{invalid_class(@message, :name)}", autocomplete: "name" %>
+          <%= field_error(@message, :name) %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :email, "Email для відповіді", class: "form-label" %>
+          <%= f.email_field :email, class: "form-control #{invalid_class(@message, :email)}", autocomplete: "email" %>
+          <%= field_error(@message, :email) %>
+        </div>
+        <div class="col-12">
+          <%= f.label :subject, "Тема", class: "form-label" %>
+          <%= f.select :subject, FeedbackMessage::SUBJECTS, { prompt: "Оберіть тему" },
+                       class: "form-select #{invalid_class(@message, :subject)}" %>
+          <%= field_error(@message, :subject) %>
+        </div>
+        <div class="col-12">
+          <%= f.label :body, "Повідомлення", class: "form-label" %>
+          <%= f.text_area :body, rows: 5, maxlength: 2000, class: "form-control #{invalid_class(@message, :body)}" %>
+          <%= field_error(@message, :body) %>
+        </div>
+      </div>
+      <%= f.submit "Надіслати", class: "btn btn-accent mt-3" %>
+    <% end %>
+  </div>
+</div>

@@ -1,9 +1,11 @@
-<h1>Update your password</h1>
-
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
-
-<%= form_with url: password_path(params[:token]), method: :put do |form| %>
-  <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter new password", maxlength: 72 %><br>
-  <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repeat new password", maxlength: 72 %><br>
-  <%= form.submit "Save" %>
-<% end %>
+<%# Згенеровано: bin/rails generate authentication;
+    розмітка Bootstrap і тексти — власний код %>
+<% content_for :title, "Новий пароль" %>
+<div class="auth-card card mx-auto"><div class="card-body p-4">
+  <h1 class="h4 mb-3">Новий пароль</h1>
+  <%= form_with url: password_path(params[:token]), method: :put do |form| %>
+    <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Новий пароль", maxlength: 72, class: "form-control mb-3", "aria-label": "Новий пароль" %>
+    <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Повторіть пароль", maxlength: 72, class: "form-control mb-3", "aria-label": "Повторіть пароль" %>
+    <%= form.submit "Зберегти", class: "btn btn-accent w-100" %>
+  <% end %>
+</div></div>
