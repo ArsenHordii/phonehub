@@ -1,0 +1,114 @@
+<%# Оформлення замовлення: контакти, доставка, оплата (FR-4.5–FR-4.7) — власний код %>
+<% content_for :title, "Оформлення замовлення" %>
+<h1 class="h3 mb-3">Оформлення замовлення</h1>
+<% costs = Order::DELIVERY.keys.index_with { |key| Order.delivery_cost_for(key, current_cart.total).to_i } %>
+<%= form_with model: @order, class: "row g-4", data: {
+      controller: "checkout", checkout_items_total_value: current_cart.total.to_i,
+      checkout_costs_value: costs.to_json } do |f| %>
+  <div class="col-lg-8">
+    <% if @order.errors[:base].any? %>
+      <div class="alert alert-danger"><%= @order.errors[:base].to_sentence %></div>
+    <% end %>
+    <section class="panel mb-3">
+      <h2 class="h5 mb-3"><span class="badge text-bg-accent me-1">1</span> Контактні дані</h2>
+      <div class="row g-3">
+        <div class="col-md-12">
+          <%= f.label :full_name, "Прізвище, ім'я та по батькові отримувача", class: "form-label" %>
+          <%= f.text_field :full_name, class: "form-control #{invalid_class(@order, :full_name)}", autocomplete: "name" %>
+          <%= field_error(@order, :full_name) %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :phone, "Телефон", class: "form-label" %>
+          <%= f.telephone_field :phone, class: "form-control #{invalid_class(@order, :phone)}",
+                                placeholder: "+380 67 123 45 67", autocomplete: "tel" %>
+          <%= field_error(@order, :phone) %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :email, "Email для підтвердження", class: "form-label" %>
+          <%= f.email_field :email, class: "form-control #{invalid_class(@order, :email)}", autocomplete: "email" %>
+          <%= field_error(@order, :email) %>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel mb-3">
+      <h2 class="h5 mb-3"><span class="badge text-bg-accent me-1">2</span> Доставка</h2>
+      <div class="row row-cols-1 row-cols-md-2 g-2 mb-3">
+        <% Order::DELIVERY.each do |key, d| %>
+          <div class="col">
+            <label class="choice">
+              <%= f.radio_button :delivery_method, key, data: { action: "checkout#update" } %>
+              <strong><%= d[:label] %></strong>
+              <span class="d-block small text-secondary ms-4">
+                <%= costs[key].zero? ? "безкоштовно" : uah(costs[key]) %>
+              </span>
+            </label>
+          </div>
+        <% end %>
+      </div>
+      <div class="row g-3" data-checkout-target="address">
+        <div class="col-md-5">
+          <%= f.label :city, "Місто", class: "form-label" %>
+          <%= f.text_field :city, class: "form-control #{invalid_class(@order, :city)}",
+                           autocomplete: "address-level2", list: "cities" %>
+          <datalist id="cities">
+            <% %w[Київ Львів Одеса Дніпро Харків Івано-Франківськ Тернопіль Вінниця Чернівці Ужгород].each do |city| %>
+              <option value="<%= city %>"></option>
+            <% end %>
+          </datalist>
+          <%= field_error(@order, :city) %>
+        </div>
+        <div class="col-md-7">
+          <%= f.label :delivery_address, "Відділення або адреса", class: "form-label" %>
+          <%= f.text_field :delivery_address, class: "form-control #{invalid_class(@order, :delivery_address)}",
+                           placeholder: "Відділення № 25 або вул. Шевченка, 1, кв. 5" %>
+          <%= field_error(@order, :delivery_address) %>
+        </div>
+      </div>
+      <p class="small text-secondary mb-0 mt-2" data-checkout-target="pickupNote" hidden>
+        <i class="bi bi-shop"></i> Магазин: м. Івано-Франківськ, вул. Галицька, 7 (Пн–Сб 9:00–20:00).
+      </p>
+    </section>
+
+    <section class="panel mb-3">
+      <h2 class="h5 mb-3"><span class="badge text-bg-accent me-1">3</span> Оплата</h2>
+      <div class="row row-cols-1 row-cols-md-2 g-2 mb-3">
+        <% { "card" => "bi-credit-card", "cash" => "bi-cash-coin" }.each do |key, icon| %>
+          <div class="col">
+            <label class="choice">
+              <%= f.radio_button :payment_method, key %>
+              <i class="bi <%= icon %>"></i> <strong><%= Order::PAYMENT[key] %></strong>
+            </label>
+          </div>
+        <% end %>
+      </div>
+      <%= f.label :comment, "Коментар до замовлення", class: "form-label" %>
+      <%= f.text_area :comment, rows: 2, maxlength: 500, class: "form-control" %>
+    </section>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card summary sticky-lg-top" style="top: 8rem"><div class="card-body p-4">
+      <h2 class="h5 mb-3">Ваше замовлення</h2>
+      <ul class="list-unstyled small mb-3">
+        <% current_cart.items.includes(product_variant: :product).each do |item| %>
+          <li class="d-flex justify-content-between gap-2 mb-1">
+            <span><%= item.product_variant.full_name %> × <%= item.quantity %></span>
+            <span class="text-nowrap"><%= uah(item.subtotal) %></span>
+          </li>
+        <% end %>
+      </ul>
+      <dl class="summary-list">
+        <dt>Товари</dt><dd><%= uah(current_cart.total) %></dd>
+        <dt>Доставка</dt><dd data-checkout-target="deliveryCost">—</dd>
+        <dt class="total">До сплати</dt><dd class="total" data-checkout-target="total"><%= uah(current_cart.total) %></dd>
+      </dl>
+      <div class="form-check mb-3">
+        <%= f.check_box :consent, class: "form-check-input #{invalid_class(@order, :consent)}" %>
+        <%= f.label :consent, "Погоджуюся на обробку персональних даних", class: "form-check-label small" %>
+        <%= field_error(@order, :consent) %>
+      </div>
+      <%= f.submit "Підтвердити замовлення", class: "btn btn-accent btn-lg w-100" %>
+    </div></div>
+  </div>
+<% end %>

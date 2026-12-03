@@ -22,7 +22,7 @@
     <div class="col">
       <%= link_to catalog_path(category), class: "category-tile" do %>
         <%= category_icon(category) %>
-        <span><%= category.name %><small><%= category.products.count(&:active?) %> моделей</small></span>
+        <span><%= category.name %><small><%= plural(category.products.count(&:active?), "модель", "моделі", "моделей") %></small></span>
       <% end %>
     </div>
   <% end %>

@@ -19,7 +19,20 @@ module ApplicationHelper
   def stars(rating)
     full = rating.to_f.round
     tag.span("★" * full + "☆" * (5 - full), class: "stars",
-             title: rating ? "Оцінка #{rating} з 5" : "Ще немає оцінок")
+             title: rating ? "Оцінка #{decimal(rating)} з 5" : "Ще немає оцінок")
+  end
+
+  # Десяткова кома: 4,5
+  def decimal(number) = number.to_s.sub(".", ",")
+
+  # Українські форми множини: 1 відгук, 2 відгуки, 5 відгуків
+  def plural(count, one, few, many)
+    word = if (11..14).cover?(count % 100) then many
+    elsif count % 10 == 1 then one
+    elsif (2..4).cover?(count % 10) then few
+    else many
+    end
+    "#{count} #{word}"
   end
 
   def nav_link(name, path)
