@@ -1,0 +1,141 @@
+# Українська локалізація повідомлень і назв полів — власний код.
+uk:
+  date:
+    formats:
+      default: "%d.%m.%Y"
+      short: "%d.%m"
+    month_names: [~, січня, лютого, березня, квітня, травня, червня, липня, серпня, вересня, жовтня, листопада, грудня]
+  time:
+    formats:
+      default: "%d.%m.%Y %H:%M"
+      short: "%d.%m.%Y %H:%M"
+  number:
+    currency:
+      format:
+        unit: "грн"
+        format: "%n %u"
+        delimiter: " "
+        separator: ","
+        precision: 0
+  support:
+    array:
+      words_connector: ", "
+      two_words_connector: " і "
+      last_word_connector: " і "
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      accepted: "— потрібна згода"
+      blank: "— обов'язкове поле"
+      confirmation: "не збігається з паролем"
+      greater_than: "має бути більшим за %{count}"
+      greater_than_or_equal_to: "має бути не меншим за %{count}"
+      less_than: "має бути меншим за %{count}"
+      inclusion: "має недопустиме значення"
+      invalid: "має неправильний формат"
+      not_a_number: "має бути числом"
+      not_an_integer: "має бути цілим числом"
+      in: "має бути в межах %{count}"
+      taken: "уже зареєстровано"
+      too_long: "задовге (максимум %{count} симв.)"
+      too_short: "закоротке (мінімум %{count} симв.)"
+      required: "— обов'язкове поле"
+      restrict_dependent_destroy:
+        has_one: "Неможливо видалити: є пов'язаний запис"
+        has_many: "Неможливо видалити: є пов'язані записи (%{record})"
+      letters_and_digits: "має містити літери та цифри"
+      empty_cart: "Кошик порожній"
+      out_of_stock: "Недостатньо на складі: %{name}"
+      exceeds_stock: "— на складі лише %{count} шт."
+      not_purchased: "Відгук можна залишити лише на придбаний телефон"
+      already_reviewed: "— ви вже залишили відгук на цей телефон"
+      duplicated: "— комбінація «пам'ять + колір» повторюється"
+      invalid_image: "— допускаються JPEG, PNG або WebP до 5 МБ"
+      expired: "— строк дії картки минув"
+      declined: "Банк відхилив платіж. Спробуйте іншу картку"
+  activerecord:
+    models:
+      product: "Телефон"
+      order: "Замовлення"
+    attributes:
+      user:
+        name: "Ім'я"
+        email_address: "Email"
+        phone: "Телефон"
+        password: "Пароль"
+        password_confirmation: "Підтвердження пароля"
+        role: "Роль"
+      category:
+        name: "Назва"
+        slug: "Адреса (slug)"
+      brand:
+        name: "Назва"
+        slug: "Адреса (slug)"
+      product:
+        name: "Назва"
+        slug: "Адреса (slug)"
+        category: "Категорія"
+        brand: "Бренд"
+        description: "Опис"
+        os: "Операційна система"
+        screen_size: "Діагональ екрана"
+        display_type: "Тип екрана"
+        resolution: "Роздільна здатність"
+        processor: "Процесор"
+        ram_gb: "Оперативна пам'ять"
+        main_camera_mp: "Основна камера"
+        front_camera_mp: "Фронтальна камера"
+        battery_mah: "Акумулятор"
+        sim_count: "Кількість SIM"
+        nfc: "NFC"
+        release_year: "Рік випуску"
+        active: "Показувати в каталозі"
+        photos: "Фото"
+        variants: "Варіанти"
+      product_variant:
+        storage_gb: "Пам'ять"
+        color: "Колір"
+        color_hex: "Код кольору"
+        price: "Ціна"
+        old_price: "Стара ціна"
+        stock: "Залишок"
+        sku: "Артикул"
+      product/variants:
+        storage_gb: "Пам'ять"
+        color: "Колір"
+        color_hex: "Код кольору"
+        price: "Ціна"
+        old_price: "Стара ціна"
+        stock: "Залишок"
+        sku: "Артикул"
+      cart_item:
+        quantity: "Кількість"
+      order:
+        full_name: "ПІБ отримувача"
+        phone: "Телефон"
+        email: "Email"
+        city: "Місто"
+        delivery_address: "Відділення або адреса"
+        delivery_method: "Спосіб доставки"
+        payment_method: "Спосіб оплати"
+        consent: "Обробка персональних даних"
+        comment: "Коментар"
+      order/items:
+        quantity: "Кількість"
+      review:
+        rating: "Оцінка"
+        body: "Текст відгуку"
+        product_id: "Телефон"
+      feedback_message:
+        name: "Ім'я"
+        email: "Email"
+        subject: "Тема"
+        body: "Повідомлення"
+        reply: "Відповідь"
+  activemodel:
+    attributes:
+      payment_form:
+        card_number: "Номер картки"
+        expiry: "Строк дії"
+        cvv: "CVV"
+        holder: "Власник картки"

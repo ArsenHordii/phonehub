@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  product: one
+  user: one
+  rating: 1
+  body: MyText
+  approved: false
+
+two:
+  product: two
+  user: two
+  rating: 1
+  body: MyText
+  approved: false
