@@ -1,0 +1,23 @@
+<%# Звернення та відповідь менеджера (FR-6.2) — власний код %>
+<% content_for :title, "Звернення — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Звернення: #{@message.subject}" } do %>
+  <%= link_to admin_feedback_messages_path do %><i class="bi bi-arrow-left"></i> До списку<% end %>
+<% end %>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="panel mb-3">
+      <p class="small text-secondary mb-1"><%= l @message.created_at %> ·
+        <%= @message.name %> (<%= mail_to @message.email %>)<%= " · зареєстрований покупець" if @message.user %></p>
+      <p class="mb-0"><%= @message.body %></p>
+    </div>
+    <%= form_with model: [ :admin, @message ], class: "panel" do |f| %>
+      <%= f.label :reply, @message.answered? ? "Відповідь (можна змінити)" : "Відповідь", class: "form-label" %>
+      <%= f.text_area :reply, rows: 5, maxlength: 2000, class: "form-control #{invalid_class(@message, :reply)}" %>
+      <%= field_error(@message, :reply) %>
+      <%= f.submit "Зберегти відповідь", class: "btn btn-accent mt-3" %>
+      <% if @message.replied_at %>
+        <span class="small text-secondary ms-2">Відповідь надано <%= l @message.replied_at %></span>
+      <% end %>
+    <% end %>
+  </div>
+</div>

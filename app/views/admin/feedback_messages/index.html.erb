@@ -1,0 +1,22 @@
+<%# Звернення покупців (FR-6.2) — власний код %>
+<% content_for :title, "Звернення — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Звернення" } do %><% end %>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead class="table-light">
+      <tr><th scope="col">Дата</th><th scope="col">Від</th><th scope="col">Тема</th>
+          <th scope="col">Повідомлення</th><th scope="col">Стан</th></tr>
+    </thead>
+    <tbody>
+      <% @messages.each do |message| %>
+        <tr>
+          <td class="small text-nowrap"><%= l message.created_at %></td>
+          <td class="small"><%= message.name %><br><span class="text-secondary"><%= message.email %></span></td>
+          <td class="small"><%= message.subject %></td>
+          <td class="small"><%= link_to truncate(message.body, length: 70), admin_feedback_message_path(message) %></td>
+          <td><span class="badge text-bg-<%= message.answered? ? "success" : "warning" %>"><%= message.status_label %></span></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

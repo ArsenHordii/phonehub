@@ -25,6 +25,12 @@ module ApplicationHelper
   # Десяткова кома: 4,5
   def decimal(number) = number.to_s.sub(".", ",")
 
+  # Значення для числового поля форми: 33999 замість «33999.0»
+  def plain_number(value)
+    return if value.nil?
+    value.to_d.frac.zero? ? value.to_i : value.to_d.to_s("F")
+  end
+
   # Українські форми множини: 1 відгук, 2 відгуки, 5 відгуків
   def plural(count, one, few, many)
     word = if (11..14).cover?(count % 100) then many

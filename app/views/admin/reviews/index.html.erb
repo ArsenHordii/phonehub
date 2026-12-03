@@ -1,0 +1,36 @@
+<%# Модерація відгуків (FR-5.2) — власний код %>
+<% content_for :title, "Відгуки — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Відгуки" } do %>
+  <div class="btn-group">
+    <%= link_to "Усі", admin_reviews_path, class: "btn btn-sm btn-outline-dark #{"active" unless params[:filter]}" %>
+    <%= link_to "На модерації", admin_reviews_path(filter: "pending"), class: "btn btn-sm btn-outline-dark #{"active" if params[:filter] == "pending"}" %>
+  </div>
+<% end %>
+<% if @reviews.empty? %>
+  <div class="empty-state"><i class="bi bi-check2-all"></i><p>Немає відгуків для модерації.</p></div>
+<% end %>
+<% @reviews.each do |review| %>
+  <article class="panel mb-3 <%= "border-warning" unless review.approved? %>">
+    <div class="d-flex flex-wrap justify-content-between gap-2">
+      <div>
+        <strong><%= review.user.name %></strong> про <%= link_to review.product.name, review.product %>
+        <%= stars(review.rating) %>
+        <span class="small text-secondary"><%= l review.created_at %></span>
+      </div>
+      <span class="badge text-bg-<%= review.approved? ? "success" : "warning" %>"><%= review.approved? ? "опубліковано" : "на модерації" %></span>
+    </div>
+    <p class="my-2"><%= review.body %></p>
+    <div class="d-flex gap-2">
+      <% if review.approved? %>
+        <%= button_to "Приховати", admin_review_path(review, filter: params[:filter]), method: :patch,
+                      params: { review: { approved: "0" } }, class: "btn btn-sm btn-outline-secondary" %>
+      <% else %>
+        <%= button_to "Опублікувати", admin_review_path(review, filter: params[:filter]), method: :patch,
+                      params: { review: { approved: "1" } }, class: "btn btn-sm btn-accent" %>
+      <% end %>
+      <%= button_to "Видалити", admin_review_path(review, filter: params[:filter]), method: :delete,
+                    class: "btn btn-sm btn-outline-danger",
+                    form: { data: { turbo_confirm: "Видалити відгук без можливості відновлення?" } } %>
+    </div>
+  </article>
+<% end %>

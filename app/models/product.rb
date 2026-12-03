@@ -26,7 +26,7 @@ class Product < ApplicationRecord
 
   validates :name, presence: true, length: { maximum: 120 }
   validates :slug, presence: true, uniqueness: true,
-                   format: { with: /\A[a-z0-9-]+\z/ }
+                   format: { with: /\A[a-z0-9-]+\z/ }, if: -> { name.present? }
   validates :os, inclusion: { in: OS }, allow_blank: true
   validates :ram_gb, :main_camera_mp, :front_camera_mp, :battery_mah,
             :sim_count, numericality: { only_integer: true, greater_than: 0 },
@@ -38,6 +38,7 @@ class Product < ApplicationRecord
   validate :has_variants
   validate :unique_variants
   validate :photos_are_images
+  validate :ordered_variants_kept
 
   before_validation :generate_slug
   before_save :cache_min_price
@@ -96,6 +97,10 @@ class Product < ApplicationRecord
 
   def discount? = variants.any?(&:discount?)
 
+  # Чи купували цей телефон (тоді його не можна видалити)
+  def ordered? = OrderItem.joins(:product_variant)
+                          .exists?(product_variants: { product_id: id })
+
   # Характеристики для картки товару та порівняння (FR-3.3)
   def specs
     {
@@ -117,8 +122,15 @@ class Product < ApplicationRecord
   end
 
   private
+    # Адреса сторінки з назви (з транслітерацією); за збігу — суфікс -2, -3…
     def generate_slug
-      self.slug = name.to_s.parameterize if slug.blank? && name.present?
+      return if slug.present? || name.blank?
+      base = name.parameterize(locale: :uk).presence || "phone"
+      self.slug = base
+      suffix = 1
+      while Product.where.not(id:).exists?(slug:)
+        self.slug = "#{base}-#{suffix += 1}"
+      end
     end
 
     def cache_min_price
@@ -136,6 +148,12 @@ class Product < ApplicationRecord
       keys = variants.reject(&:marked_for_destruction?)
                      .map { |v| [ v.storage_gb, v.color.to_s.strip.downcase ] }
       errors.add(:variants, :duplicated) if keys.uniq.size < keys.size
+    end
+
+    # Варіант, що є в замовленнях, не видаляється (лише залишок 0)
+    def ordered_variants_kept
+      return unless variants.any? { |v| v.marked_for_destruction? && v.order_items.exists? }
+      errors.add(:variants, :ordered)
     end
 
     # NFR: фото лише у форматах JPEG/PNG/WebP і не більші за 5 МБ

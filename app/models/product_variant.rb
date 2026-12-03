@@ -12,8 +12,9 @@ class ProductVariant < ApplicationRecord
   validates :color, presence: true, length: { maximum: 40 }
   validates :color_hex, format: { with: /\A#\h{6}\z/ }, allow_blank: true
   validates :storage_gb, inclusion: { in: STORAGES }, allow_nil: true
-  validates :price, numericality: { greater_than: 0 }
-  validates :old_price, comparison: { greater_than: :price }, allow_nil: true
+  validates :price, presence: true, numericality: { greater_than: 0, allow_nil: true }
+  validates :old_price, comparison: { greater_than: :price, message: :above_price },
+                        allow_nil: true, if: :price
   validates :stock, numericality: { only_integer: true,
                                     greater_than_or_equal_to: 0 }
   validates :sku, presence: true, uniqueness: true

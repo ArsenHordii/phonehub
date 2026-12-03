@@ -1,0 +1,19 @@
+<%# Меню панелі керування — власний код %>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <h1 class="h3 mb-0"><%= title %></h1>
+  <%= yield %>
+</div>
+<ul class="nav nav-pills admin-nav mb-4">
+  <% [ [ "Огляд", admin_root_path, "bi-speedometer2" ],
+       [ "Замовлення", admin_orders_path, "bi-bag-check" ],
+       [ "Телефони", admin_products_path, "bi-phone" ],
+       [ "Відгуки", admin_reviews_path, "bi-star" ],
+       [ "Звернення", admin_feedback_messages_path, "bi-chat-left-text" ],
+       [ "Користувачі", admin_users_path, "bi-people" ] ].each do |label, path, icon| %>
+    <li class="nav-item">
+      <%= link_to path, class: [ "nav-link", { active: request.path == path || (path != admin_root_path && request.path.start_with?(path)) } ] do %>
+        <i class="bi <%= icon %>"></i> <%= label %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

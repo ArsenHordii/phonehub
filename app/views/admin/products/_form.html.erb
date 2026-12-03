@@ -1,0 +1,115 @@
+<%# Форма телефону: характеристики, фото, варіанти пам'яті й
+    кольору (вкладені атрибути, Stimulus nested-form) — власний код %>
+<%= form_with model: [ :admin, product ], class: "row g-4" do |f| %>
+  <div class="col-lg-8">
+    <% if product.errors.any? %>
+      <div class="alert alert-danger">
+        <strong>Не вдалося зберегти:</strong>
+        <ul class="mb-0"><% product.errors.full_messages.uniq.each do |m| %><li><%= m %></li><% end %></ul>
+      </div>
+    <% end %>
+    <section class="panel mb-3">
+      <h2 class="h5 mb-3">Основне</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <%= f.label :name, class: "form-label" %>
+          <%= f.text_field :name, class: "form-control #{invalid_class(product, :name)}" %>
+          <%= field_error(product, :name) %>
+        </div>
+        <div class="col-md-3">
+          <%= f.label :category_id, "Категорія", class: "form-label" %>
+          <%= f.collection_select :category_id, Category.ordered, :id, :name, {}, class: "form-select" %>
+        </div>
+        <div class="col-md-3">
+          <%= f.label :brand_id, "Бренд", class: "form-label" %>
+          <%= f.collection_select :brand_id, Brand.ordered, :id, :name, {}, class: "form-select" %>
+        </div>
+        <div class="col-12">
+          <%= f.label :description, class: "form-label" %>
+          <%= f.text_area :description, rows: 3, class: "form-control" %>
+        </div>
+        <div class="col-12">
+          <div class="form-check form-switch">
+            <%= f.check_box :active, class: "form-check-input", role: "switch" %>
+            <%= f.label :active, class: "form-check-label" %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel mb-3">
+      <h2 class="h5 mb-3">Характеристики</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <%= f.label :os, class: "form-label" %>
+          <%= f.select :os, Product::OS, { include_blank: "—" }, class: "form-select" %>
+        </div>
+        <% [ [ :screen_size, :number_field, { step: 0.01, min: 0 } ], [ :display_type, :text_field, {} ],
+             [ :resolution, :text_field, {} ], [ :processor, :text_field, {} ],
+             [ :ram_gb, :number_field, { min: 1 } ], [ :main_camera_mp, :number_field, { min: 1 } ],
+             [ :front_camera_mp, :number_field, { min: 1 } ], [ :battery_mah, :number_field, { min: 1 } ],
+             [ :sim_count, :number_field, { min: 1, max: 4 } ], [ :release_year, :number_field, { min: 2000, max: 2030 } ] ].each do |attr, field, opts| %>
+          <div class="col-md-4">
+            <%= f.label attr, class: "form-label" %>
+            <%= f.public_send field, attr, class: "form-control #{invalid_class(product, attr)}", **opts %>
+            <%= field_error(product, attr) %>
+          </div>
+        <% end %>
+        <div class="col-md-4 d-flex align-items-end">
+          <div class="form-check mb-2">
+            <%= f.check_box :nfc, class: "form-check-input" %>
+            <%= f.label :nfc, "Є NFC", class: "form-check-label" %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel mb-3" data-controller="nested-form">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Варіанти (пам'ять, колір, ціна, залишок)</h2>
+        <button type="button" class="btn btn-sm btn-outline-dark" data-action="nested-form#add">
+          <i class="bi bi-plus-lg"></i> Додати варіант
+        </button>
+      </div>
+      <%= field_error(product, :variants) %>
+      <template data-nested-form-target="template">
+        <%= f.fields_for :variants, ProductVariant.new, child_index: "NEW_RECORD" do |vf| %>
+          <%= render "admin/products/variant_fields", f: vf %>
+        <% end %>
+      </template>
+      <div data-nested-form-target="list">
+        <%= f.fields_for :variants do |vf| %>
+          <%= render "admin/products/variant_fields", f: vf %>
+        <% end %>
+      </div>
+    </section>
+  </div>
+
+  <div class="col-lg-4">
+    <section class="panel mb-3">
+      <h2 class="h5 mb-3">Фото</h2>
+      <% if product.photos.attached? %>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <% product.photos.each do |photo| %>
+            <% next unless photo.persisted? %>
+            <label class="text-center small">
+              <%= image_tag photo.variant(:thumb), alt: "", class: "thumb-sm d-block mb-1" %>
+              <input type="checkbox" name="product[photos][]" value="<%= photo.signed_id %>" checked class="form-check-input">
+              залишити
+            </label>
+          <% end %>
+        </div>
+      <% end %>
+      <%= f.label :photos, "Додати фото (JPEG, PNG, WebP до 5 МБ)", class: "form-label" %>
+      <%= f.file_field :photos, multiple: true, accept: Product::PHOTO_TYPES.join(","),
+                       class: "form-control #{invalid_class(product, :photos)}" %>
+      <%= field_error(product, :photos) %>
+      <%= f.label :photo_credit, "Автор і ліцензія фото", class: "form-label mt-3" %>
+      <%= f.text_field :photo_credit, class: "form-control", placeholder: "Автор (CC BY-SA 4.0)" %>
+    </section>
+    <div class="d-grid gap-2">
+      <%= f.submit product.new_record? ? "Додати телефон" : "Зберегти зміни", class: "btn btn-accent btn-lg" %>
+      <%= link_to "Скасувати", admin_products_path, class: "btn btn-link" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,39 @@
+<%# Рядок варіанта телефону у формі (вкладені атрибути) — власний код %>
+<div class="variant-row mb-2" data-nested-form-target="item">
+  <%= f.hidden_field :id if f.object.persisted? %>
+  <%= f.hidden_field :_destroy, value: false, data: { nested_form_target: "destroy" } %>
+  <div class="row g-2 align-items-end">
+    <div class="col-6 col-md-2">
+      <%= f.label :storage_gb, "Пам'ять", class: "form-label small mb-1" %>
+      <%= f.select :storage_gb, ProductVariant::STORAGES.map { |gb| [ ProductVariant.storage_label(gb), gb ] },
+                   { include_blank: "—" }, class: "form-select form-select-sm" %>
+    </div>
+    <div class="col-6 col-md-4">
+      <%= f.label :color, "Колір", class: "form-label small mb-1" %>
+      <div class="input-group input-group-sm">
+        <%= f.color_field :color_hex, value: f.object.color_hex.presence || "#cccccc",
+                          class: "form-control form-control-color", title: "Код кольору" %>
+        <%= f.text_field :color, class: "form-control #{invalid_class(f.object, :color)}" %>
+      </div>
+    </div>
+    <div class="col-4 col-md-2">
+      <%= f.label :price, "Ціна, грн", class: "form-label small mb-1" %>
+      <%= f.number_field :price, value: plain_number(f.object.price), min: 1, step: 1, class: "form-control form-control-sm #{invalid_class(f.object, :price)}" %>
+    </div>
+    <div class="col-4 col-md-2">
+      <%= f.label :old_price, "Стара ціна", class: "form-label small mb-1" %>
+      <%= f.number_field :old_price, value: plain_number(f.object.old_price), min: 1, step: 1, class: "form-control form-control-sm #{invalid_class(f.object, :old_price)}" %>
+    </div>
+    <div class="col-4 col-md-1">
+      <%= f.label :stock, "Залишок", class: "form-label small mb-1" %>
+      <%= f.number_field :stock, min: 0, class: "form-control form-control-sm #{invalid_class(f.object, :stock)}" %>
+    </div>
+    <div class="col-12 col-md-1 text-end">
+      <button type="button" class="btn btn-sm btn-outline-danger" data-action="nested-form#remove"
+              title="Видалити варіант" aria-label="Видалити варіант"><i class="bi bi-trash3"></i></button>
+    </div>
+  </div>
+  <% if f.object.errors.any? %>
+    <div class="small text-danger mt-1"><%= f.object.errors.full_messages.to_sentence %></div>
+  <% end %>
+</div>

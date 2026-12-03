@@ -1,0 +1,57 @@
+<%# Картка замовлення для менеджера: зміна статусу, історія (FR-7.2) — власний код %>
+<% content_for :title, "Замовлення #{@order.number} — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Замовлення #{@order.number}" } do %>
+  <span><%= status_badge(@order) %> <%= payment_badge(@order) %></span>
+<% end %>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="panel mb-4"><%= render "orders/items", order: @order %></div>
+    <div class="panel">
+      <h2 class="h5">Історія змін</h2>
+      <ul class="history mb-0">
+        <li><%= l @order.created_at %> — оформлено<%= " покупцем #{@order.user.name}" if @order.user %></li>
+        <% @order.status_changes.each do |change| %>
+          <li><%= l change.created_at %> — «<%= change.from_label %>» → «<%= change.to_label %>» (<%= change.user.name %>)</li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="panel mb-3">
+      <h2 class="h5">Змінити статус</h2>
+      <% if @order.next_statuses.any? %>
+        <div class="d-flex flex-wrap gap-2">
+          <% @order.next_statuses.each do |status| %>
+            <%= button_to Order::STATUSES[status].capitalize, admin_order_path(@order), method: :patch,
+                          params: { order: { status: } },
+                          class: "btn #{status == "cancelled" ? "btn-outline-danger" : "btn-accent"}",
+                          form: { data: { turbo_confirm: "Змінити статус на «#{Order::STATUSES[status]}»?" } } %>
+          <% end %>
+        </div>
+        <% if @order.awaiting_payment? %>
+          <p class="small text-secondary mt-2 mb-0">Онлайн-замовлення можна підтвердити після оплати.</p>
+        <% end %>
+      <% else %>
+        <p class="text-secondary mb-0">Замовлення завершено.</p>
+      <% end %>
+    </div>
+    <div class="panel mb-3">
+      <h2 class="h6">Покупець</h2>
+      <p class="mb-0"><%= @order.full_name %><br><a href="tel:<%= @order.phone %>"><%= @order.phone %></a><br><%= @order.email %>
+        <br><span class="small text-secondary"><%= @order.user ? "зареєстрований" : "гість" %></span></p>
+    </div>
+    <div class="panel mb-3">
+      <h2 class="h6">Доставка</h2>
+      <p class="mb-0"><%= @order.delivery_label %><% unless @order.delivery_pickup? %><br><%= @order.city %>, <%= @order.delivery_address %><% end %></p>
+    </div>
+    <div class="panel mb-3">
+      <h2 class="h6">Оплата</h2>
+      <p class="mb-0"><%= @order.payment_label %> — <%= @order.payment_status_label %>
+        <% if @order.card_last4.present? %><br><%= @order.card_brand %> •••• <%= @order.card_last4 %><% end %>
+        <% if @order.paid_at %><br><span class="small text-secondary"><%= l @order.paid_at %></span><% end %></p>
+    </div>
+    <% if @order.comment.present? %>
+      <div class="panel"><h2 class="h6">Коментар покупця</h2><p class="mb-0"><%= @order.comment %></p></div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<%# Список телефонів у панелі (FR-7.3) — власний код %>
+<% content_for :title, "Телефони — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Телефони" } do %>
+  <%= link_to new_admin_product_path, class: "btn btn-accent" do %><i class="bi bi-plus-lg"></i> Додати телефон<% end %>
+<% end %>
+<%= form_with url: admin_products_path, method: :get, class: "row g-2 mb-3", data: { controller: "autosubmit" } do |f| %>
+  <div class="col-md-6">
+    <%= f.search_field :q, value: params[:q], class: "form-control", placeholder: "Назва, бренд або процесор",
+                       "aria-label": "Пошук телефонів" %>
+  </div>
+  <div class="col-md-4">
+    <%= f.select :category, Category.ordered.map { |c| [ c.name, c.slug ] },
+                 { include_blank: "Усі категорії", selected: params[:category] },
+                 class: "form-select", "aria-label": "Категорія", data: { action: "autosubmit#submit" } %>
+  </div>
+  <div class="col-md-2 d-grid"><%= f.submit "Знайти", name: nil, class: "btn btn-dark" %></div>
+<% end %>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead class="table-light">
+      <tr><th scope="col">Телефон</th><th scope="col">Категорія</th><th scope="col" class="text-end">Ціна</th>
+          <th scope="col" class="text-center">Варіанти</th><th scope="col" class="text-center">Залишок</th>
+          <th scope="col">Стан</th><th scope="col"><span class="visually-hidden">Дії</span></th></tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <% stock = product.variants.sum(&:stock) %>
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <%= product_image(product, :thumb, alt: "", class: "thumb-sm") %>
+              <div><%= link_to product.name, edit_admin_product_path(product) %>
+                <div class="small text-secondary"><%= product.brand.name %> · <%= product.photos.size %> фото</div></div>
+            </div>
+          </td>
+          <td class="small"><%= product.category.name %></td>
+          <td class="text-end text-nowrap"><%= price_label(product) %></td>
+          <td class="text-center"><%= product.variants.size %></td>
+          <td class="text-center"><span class="badge text-bg-<%= stock.zero? ? "danger" : (stock <= 5 ? "warning" : "light") %>"><%= stock %></span></td>
+          <td><span class="badge text-bg-<%= product.active? ? "success" : "secondary" %>"><%= product.active? ? "у каталозі" : "приховано" %></span></td>
+          <td class="text-end text-nowrap">
+            <%= link_to edit_admin_product_path(product), class: "btn btn-sm btn-outline-dark", title: "Редагувати" do %><i class="bi bi-pencil"></i><% end %>
+            <%= button_to admin_product_path(product), method: :delete, class: "btn btn-sm btn-outline-danger", title: "Видалити",
+                          form_class: "d-inline", form: { data: { turbo_confirm: "Видалити «#{product.name}»?" } } do %><i class="bi bi-trash3"></i><% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

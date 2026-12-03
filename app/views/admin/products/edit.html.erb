@@ -1,0 +1,6 @@
+<%# Редагування телефону (FR-7.3) — власний код %>
+<% content_for :title, "#{@product.name} — панель" %>
+<%= render layout: "admin/nav", locals: { title: @product.name } do %>
+  <%= link_to @product, class: "btn btn-outline-dark" do %><i class="bi bi-box-arrow-up-right"></i> На сайті<% end %>
+<% end %>
+<%= render "admin/products/form", product: @product %>
