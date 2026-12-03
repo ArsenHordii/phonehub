@@ -80,3 +80,18 @@ jobs:
           RAILS_ENV: test
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails db:test:prepare test
+
+      - name: Check demo data (seeds)
+        env:
+          RAILS_ENV: test
+        run: bin/rails db:seed:replant
+
+  # Збірка продакшн-образу (той самий Dockerfile, що й на Render) — власний код
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Build production image
+        run: docker build --tag phonehub:ci .
