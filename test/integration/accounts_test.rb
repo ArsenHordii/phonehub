@@ -74,6 +74,12 @@ class AccountsTest < ActionDispatch::IntegrationTest
 
     get reviews_path
     assert_select "body", text: /Добре тримає заряд/, count: 0
+    get product_path(products(:iphone), tab: "reviews")
+    assert_select "#reviews", text: /з'явиться після перевірки/
+
+    Review.last.update!(approved: true)
+    get product_path(products(:iphone), tab: "reviews")
+    assert_select "#reviews", text: /Ваш відгук опубліковано/
   end
 
   test "відгук на непридбаний телефон відхиляється" do
