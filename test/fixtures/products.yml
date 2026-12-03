@@ -1,45 +1,52 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Тестові дані: телефони (один прихований з каталогу) — власний код
+iphone:
+  category: smartphones
+  brand: apple
+  name: Apple iPhone 15
+  slug: apple-iphone-15
+  os: iOS
+  screen_size: 6.1
+  processor: Apple A16 Bionic
+  ram_gb: 6
+  main_camera_mp: 48
+  battery_mah: 3349
+  sim_count: 2
+  nfc: true
+  release_year: 2023
+  min_price: 31999
+  sales_count: 10
 
-one:
-  category: one
-  brand: one
-  name: MyString
-  slug: MyString
-  description: MyText
-  os: MyString
-  screen_size: 9.99
-  display_type: MyString
-  resolution: MyString
-  processor: MyString
-  ram_gb: 1
-  main_camera_mp: 1
-  front_camera_mp: 1
-  battery_mah: 1
-  sim_count: 1
-  nfc: false
-  release_year: 1
-  min_price: 9.99
-  active: false
-  sales_count: 1
+galaxy:
+  category: smartphones
+  brand: samsung
+  name: Samsung Galaxy A54 5G
+  slug: samsung-galaxy-a54-5g
+  os: Android
+  screen_size: 6.4
+  processor: Exynos 1380
+  ram_gb: 8
+  nfc: true
+  release_year: 2023
+  min_price: 12999
+  sales_count: 20
 
-two:
-  category: two
-  brand: two
-  name: MyString
-  slug: MyString
-  description: MyText
-  os: MyString
-  screen_size: 9.99
-  display_type: MyString
-  resolution: MyString
-  processor: MyString
-  ram_gb: 1
-  main_camera_mp: 1
-  front_camera_mp: 1
-  battery_mah: 1
-  sim_count: 1
+nokia:
+  category: feature_phones
+  brand: nokia
+  name: Nokia 105
+  slug: nokia-105
+  os: Інша
   nfc: false
-  release_year: 1
-  min_price: 9.99
+  release_year: 2019
+  min_price: 899
+  sales_count: 5
+
+hidden:
+  category: smartphones
+  brand: samsung
+  name: Samsung Galaxy S10
+  slug: samsung-galaxy-s10
+  os: Android
+  release_year: 2019
+  min_price: 5000
   active: false
-  sales_count: 1

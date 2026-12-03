@@ -1,15 +1,14 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Тестові дані: опублікований і неперевірений відгуки — власний код
+olena_iphone:
+  product: iphone
+  user: olena
+  rating: 5
+  body: Дуже задоволена камерою, USB-C нарешті зручний.
+  approved: true
 
-one:
-  product: one
-  user: one
-  rating: 1
-  body: MyText
-  approved: false
-
-two:
-  product: two
-  user: two
-  rating: 1
-  body: MyText
+taras_galaxy:
+  product: galaxy
+  user: taras
+  rating: 3
+  body: Непоганий екран, але батарея могла б бути кращою.
   approved: false

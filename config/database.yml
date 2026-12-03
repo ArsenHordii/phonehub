@@ -29,4 +29,6 @@ test:
 # ensure the database is located in a persisted volume.
 production:
   <<: *default
-  # database: path/to/persistent/storage/production.sqlite3
+  # На безкоштовному тарифі Render диск тимчасовий: база створюється
+  # і заповнюється демо-даними (db:prepare -> db:seed) при кожному запуску
+  database: storage/production.sqlite3

@@ -1,9 +1,30 @@
-<% password_digest = BCrypt::Password.create("password") %>
+# Тестові дані: користувачі різних ролей — власний код.
+# Пароль усіх тестових записів — у test/test_helper.rb (TEST_PASSWORD).
+<% digest = BCrypt::Password.create("Testpass2026") %>
+admin:
+  name: Адміністратор
+  email_address: admin@phonehub.test
+  phone: "+380671112233"
+  role: admin
+  password_digest: <%= digest %>
 
-one:
-  email_address: one@example.com
-  password_digest: <%= password_digest %>
+manager:
+  name: Ірина Мельник
+  email_address: manager@phonehub.test
+  phone: "+380502223344"
+  role: manager
+  password_digest: <%= digest %>
 
-two:
-  email_address: two@example.com
-  password_digest: <%= password_digest %>
+olena:
+  name: Олена Коваль
+  email_address: olena@phonehub.test
+  phone: "+380633334455"
+  role: customer
+  password_digest: <%= digest %>
+
+taras:
+  name: Тарас Бойко
+  email_address: taras@phonehub.test
+  phone: "+380974445566"
+  role: customer
+  password_digest: <%= digest %>
