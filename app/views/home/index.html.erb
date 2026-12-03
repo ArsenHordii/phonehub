@@ -1,0 +1,55 @@
+<%# Головна сторінка: банер, категорії, хіти, акції (FR-3.1) — власний код %>
+<section class="promo mb-4">
+  <div class="promo-text">
+    <span class="promo-label"><i class="bi bi-lightning-charge"></i> Акція тижня</span>
+    <h1>Флагмани зі знижкою до 20&nbsp;%</h1>
+    <p class="mb-3">Безкоштовна доставка «Новою поштою» від <%= uah(Order::FREE_DELIVERY_FROM) %>,
+      оплата карткою онлайн або при отриманні, обмін протягом 14 днів.</p>
+    <% if @promo %>
+      <%= link_to @promo, class: "btn btn-light me-2" do %>
+        <%= @promo.name %> — <%= price_label(@promo) %>
+      <% end %>
+    <% end %>
+    <%= link_to "Усі телефони", catalog_path, class: "btn btn-outline-light" %>
+  </div>
+  <% if @promo&.photos&.attached? %>
+    <div class="promo-picture d-none d-md-block"><%= product_image(@promo, :thumb) %></div>
+  <% end %>
+</section>
+
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+  <% @categories.each do |category| %>
+    <div class="col">
+      <%= link_to catalog_path(category), class: "category-tile" do %>
+        <%= category_icon(category) %>
+        <span><%= category.name %><small><%= category.products.count(&:active?) %> моделей</small></span>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<h2 class="section-title">Хіти продажу</h2>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-4">
+  <%= render partial: "products/card", collection: @bestsellers, as: :product %>
+</div>
+
+<% if @deals.any? %>
+  <h2 class="section-title">Знижки</h2>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-4">
+    <%= render partial: "products/card", collection: @deals, as: :product %>
+  </div>
+<% end %>
+
+<h2 class="section-title">Бренди</h2>
+<div class="d-flex flex-wrap gap-2 mb-4">
+  <% @brands.each do |brand| %>
+    <%= link_to brand.name, catalog_path(brand: [ brand.slug ]), class: "brand-chip" %>
+  <% end %>
+</div>
+
+<div class="row row-cols-1 row-cols-md-4 g-3 benefits">
+  <div class="col"><div class="panel h-100"><i class="bi bi-truck"></i><h3 class="h6 mt-2">Доставка по Україні</h3><p class="small mb-0">«Нова пошта», «Укрпошта», кур'єр або самовивіз.</p></div></div>
+  <div class="col"><div class="panel h-100"><i class="bi bi-credit-card"></i><h3 class="h6 mt-2">Зручна оплата</h3><p class="small mb-0">Карткою онлайн або при отриманні.</p></div></div>
+  <div class="col"><div class="panel h-100"><i class="bi bi-shield-check"></i><h3 class="h6 mt-2">Офіційна гарантія</h3><p class="small mb-0">12 місяців на всі телефони.</p></div></div>
+  <div class="col"><div class="panel h-100"><i class="bi bi-arrow-repeat"></i><h3 class="h6 mt-2">Обмін і повернення</h3><p class="small mb-0">Протягом 14 днів без пояснення причин.</p></div></div>
+</div>

@@ -1,0 +1,65 @@
+<%# Сторінка телефону: галерея, вибір варіанта, опис,
+    характеристики та відгуки (FR-3.3, FR-3.4, FR-5) — власний код %>
+<% content_for :title, @product.name %>
+<nav aria-label="Навігаційний ланцюжок">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><%= link_to "Головна", root_path %></li>
+    <li class="breadcrumb-item"><%= link_to @product.category.name, catalog_path(@product.category) %></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= @product.name %></li>
+  </ol>
+</nav>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <%= render "products/gallery", product: @product %>
+  </div>
+  <div class="col-lg-6">
+    <%= render "products/buy_box", product: @product, variant: @variant %>
+  </div>
+</div>
+
+<div class="product-tabs mb-4">
+  <ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description"
+              type="button" role="tab" aria-controls="description" aria-selected="true">Опис</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs"
+              type="button" role="tab" aria-controls="specs" aria-selected="false">Характеристики</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews"
+              type="button" role="tab" aria-controls="reviews" aria-selected="false">
+        Відгуки (<%= @reviews.size %>)
+      </button>
+    </li>
+  </ul>
+  <div class="tab-content">
+    <div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="description-tab">
+      <%= simple_format(@product.description, class: "mb-2") %>
+      <p class="text-secondary small mb-0">
+        Колір і комплектація можуть відрізнятися від зображених на фото.
+      </p>
+    </div>
+    <div class="tab-pane fade" id="specs" role="tabpanel" aria-labelledby="specs-tab">
+      <table class="table specs mb-0">
+        <tbody>
+          <% @product.specs.each do |name, value| %>
+            <tr><th scope="row"><%= name %></th><td><%= value %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
+      <%= render "products/reviews", product: @product, reviews: @reviews, review: @review %>
+    </div>
+  </div>
+</div>
+
+<% if @similar.any? %>
+  <h2 class="section-title">Схожі телефони</h2>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    <%= render partial: "products/card", collection: @similar, as: :product %>
+  </div>
+<% end %>

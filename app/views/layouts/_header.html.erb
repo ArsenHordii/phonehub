@@ -1,0 +1,76 @@
+<%# Верхня панель: логотип, пошук, порівняння, профіль, кошик;
+    меню розділів — власний код %>
+<header class="site-header sticky-top">
+  <div class="container-xxl d-flex flex-wrap align-items-center gap-2 gap-lg-3 py-2">
+    <%= link_to root_path, class: "logo", "aria-label": "PhoneHub — на головну" do %>
+      <i class="bi bi-phone"></i>Phone<b>Hub</b>
+    <% end %>
+    <%= form_with url: catalog_path, method: :get, role: "search",
+                  class: "header-search flex-grow-1 order-last order-md-0" do |f| %>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <%= f.search_field :q, value: params[:q], class: "form-control",
+                           placeholder: "Пошук: модель, бренд або процесор…",
+                           "aria-label": "Пошук телефонів" %>
+      </div>
+    <% end %>
+    <div class="d-flex gap-2 ms-auto">
+      <%= link_to comparison_path, class: "btn btn-outline-dark position-relative",
+                  title: "Порівняння" do %>
+        <i class="bi bi-layout-three-columns"></i><span class="d-none d-xl-inline"> Порівняння</span>
+        <% if compare_ids.any? %><span class="badge rounded-pill text-bg-accent"><%= compare_ids.size %></span><% end %>
+      <% end %>
+      <% if Current.user&.staff? %>
+        <%= link_to admin_root_path, class: "btn btn-outline-dark", title: "Панель керування" do %>
+          <i class="bi bi-speedometer2"></i><span class="d-none d-xl-inline"> Панель</span>
+        <% end %>
+      <% end %>
+      <% if Current.user %>
+        <div class="dropdown">
+          <button class="btn btn-outline-dark dropdown-toggle" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person"></i><span class="d-none d-sm-inline"> <%= Current.user.name.split.first %></span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><%= link_to orders_path, class: "dropdown-item" do %><i class="bi bi-bag"></i> Мої замовлення<% end %></li>
+            <li><%= link_to feedback_messages_path, class: "dropdown-item" do %><i class="bi bi-chat-left-text"></i> Мої звернення<% end %></li>
+            <li><%= link_to edit_profile_path, class: "dropdown-item" do %><i class="bi bi-gear"></i> Профіль<% end %></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><%= button_to session_path, method: :delete, class: "dropdown-item" do %><i class="bi bi-box-arrow-right"></i> Вийти<% end %></li>
+          </ul>
+        </div>
+      <% else %>
+        <%= link_to new_session_path, class: "btn btn-outline-dark" do %>
+          <i class="bi bi-person"></i><span class="d-none d-sm-inline"> Увійти</span>
+        <% end %>
+      <% end %>
+      <%= link_to cart_path, class: "btn btn-accent", id: "cart-button" do %>
+        <i class="bi bi-cart3"></i><span class="d-none d-sm-inline"> Кошик</span>
+        <% if current_cart.items_count.positive? %>
+          <span class="badge rounded-pill text-bg-light"><%= current_cart.items_count %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg main-menu py-0" aria-label="Розділи сайту">
+    <div class="container-xxl">
+      <button class="navbar-toggler my-1" type="button" data-bs-toggle="collapse"
+              data-bs-target="#menu" aria-controls="menu" aria-expanded="false"
+              aria-label="Меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav">
+          <%= nav_link "Головна", root_path %>
+          <% Category.ordered.each do |category| %>
+            <%= nav_link category.name, catalog_path(category) %>
+          <% end %>
+          <%= nav_link "Доставка і оплата", delivery_path %>
+          <%= nav_link "Відгуки", reviews_path %>
+          <%= nav_link "Про магазин", about_path %>
+          <%= nav_link "Контакти", contacts_path %>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,11 @@
+<%# Група прапорців фільтра; обрані значення беруться з params — власний код %>
+<fieldset class="mb-3">
+  <legend><%= legend %></legend>
+  <% options.each_with_index do |(label, value), i| %>
+    <div class="form-check">
+      <%= check_box_tag "#{name}[]", value, Array(params[name]).include?(value),
+                        id: "#{name}_#{i}", class: "form-check-input" %>
+      <%= label_tag "#{name}_#{i}", label, class: "form-check-label" %>
+    </div>
+  <% end %>
+</fieldset>

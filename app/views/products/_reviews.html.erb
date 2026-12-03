@@ -1,0 +1,45 @@
+<%# Відгуки про телефон і форма відгуку (FR-5) — власний код %>
+<% if reviews.any? %>
+  <ul class="review-list mb-3">
+    <% reviews.each do |r| %>
+      <li>
+        <div class="d-flex flex-wrap justify-content-between gap-2">
+          <strong><%= r.user.name %></strong>
+          <span class="text-secondary small"><%= l r.created_at.to_date %></span>
+        </div>
+        <%= stars(r.rating) %>
+        <p class="mb-0 mt-1"><%= r.body %></p>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-secondary">Відгуків про цей телефон ще немає.</p>
+<% end %>
+
+<% if Current.user.nil? %>
+  <p class="mb-0"><%= link_to "Увійдіть", new_session_path %>, щоб залишити відгук.</p>
+<% elsif product.reviews.exists?(user: Current.user) %>
+  <p class="mb-0 text-secondary"><i class="bi bi-check2-circle"></i> Ви вже залишили відгук; він з'явиться після перевірки модератором.</p>
+<% elsif !Current.user.purchased?(product) %>
+  <p class="mb-0 text-secondary"><i class="bi bi-info-circle"></i> Відгук можуть залишити покупці цього телефону.</p>
+<% else %>
+  <%= form_with model: [ product, review ], class: "review-form panel", id: "review-form" do |f| %>
+    <h3 class="h6">Ваш відгук</h3>
+    <% if review.errors[:base].any? %>
+      <div class="alert alert-danger py-2"><%= review.errors[:base].to_sentence %></div>
+    <% end %>
+    <div class="mb-2">
+      <%= f.label :rating, "Оцінка", class: "form-label" %>
+      <%= f.select :rating, 5.downto(1).map { |n| [ "#{"★" * n} — #{n}", n ] }, {},
+                   class: "form-select #{invalid_class(review, :rating)}", style: "max-width: 14rem" %>
+      <%= field_error(review, :rating) %>
+    </div>
+    <div class="mb-2">
+      <%= f.label :body, "Текст відгуку", class: "form-label" %>
+      <%= f.text_area :body, rows: 3, maxlength: 1000, class: "form-control #{invalid_class(review, :body)}",
+                      placeholder: "Що сподобалося, а що ні?" %>
+      <%= field_error(review, :body) %>
+    </div>
+    <%= f.submit "Надіслати відгук", class: "btn btn-accent" %>
+  <% end %>
+<% end %>

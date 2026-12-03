@@ -1,0 +1,61 @@
+<%# Картка телефону в сітці каталогу (FR-3.1) — власний код %>
+<div class="col">
+  <article class="card product-card h-100">
+    <div class="badges">
+      <% if product.discount? %><span class="badge badge-sale">Знижка</span><% end %>
+      <% if product.release_year.to_i >= Date.current.year - 1 %><span class="badge text-bg-accent">Новинка</span><% end %>
+    </div>
+    <div class="compare-toggle">
+      <% if compared?(product) %>
+        <%= button_to remove_comparison_path(product_id: product.id), method: :delete,
+              class: "btn btn-sm btn-outline-secondary active", title: "Прибрати з порівняння",
+              "aria-label": "Прибрати #{product.name} з порівняння" do %>
+          <i class="bi bi-layout-three-columns"></i>
+        <% end %>
+      <% else %>
+        <%= button_to add_comparison_path(product_id: product.id),
+              class: "btn btn-sm btn-outline-secondary", title: "Додати до порівняння",
+              "aria-label": "Додати #{product.name} до порівняння" do %>
+          <i class="bi bi-layout-three-columns"></i>
+        <% end %>
+      <% end %>
+    </div>
+    <%= link_to product, class: "product-card-img", tabindex: -1, "aria-hidden": true do %>
+      <%= product_image(product, :thumb, alt: "") %>
+    <% end %>
+    <div class="card-body d-flex flex-column pt-2">
+      <p class="small text-secondary mb-1"><%= product.brand.name %></p>
+      <h3 class="h6 card-title mb-1"><%= link_to product.name, product %></h3>
+      <p class="small mb-1">
+        <%= stars(product.rating) %>
+        <span class="text-secondary">(<%= product.approved_reviews.size %>)</span>
+      </p>
+      <p class="key-specs mb-2">
+        <%= [ product.screen_size && "#{product.screen_size.to_s.sub('.', ',')}″",
+              product.ram_gb && "#{product.ram_gb} ГБ RAM",
+              storage_range(product) ].compact.join(" · ") %>
+      </p>
+      <div class="swatches mb-2" aria-label="Кольори">
+        <% product.colors.first(6).each do |name, hex| %>
+          <span class="swatch" style="--swatch: <%= hex %>" title="<%= name %>"></span>
+        <% end %>
+      </div>
+      <div class="mt-auto">
+        <p class="mb-2">
+          <span class="price"><%= price_label(product) %></span>
+          <% if (deal = product.variants.find(&:discount?)) && deal.price == product.price_range.first %>
+            <span class="old-price"><%= uah(deal.old_price) %></span>
+          <% end %>
+        </p>
+        <% if (variant = product.default_variant)&.in_stock? %>
+          <%= button_to cart_items_path, params: { product_variant_id: variant.id },
+                class: "btn btn-accent btn-sm w-100" do %>
+            <i class="bi bi-cart-plus"></i> У кошик
+          <% end %>
+        <% else %>
+          <button class="btn btn-outline-secondary btn-sm w-100" disabled>Немає в наявності</button>
+        <% end %>
+      </div>
+    </div>
+  </article>
+</div>
