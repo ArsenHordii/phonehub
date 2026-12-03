@@ -18,8 +18,9 @@
 
 <% if Current.user.nil? %>
   <p class="mb-0"><%= link_to "Увійдіть", new_session_path %>, щоб залишити відгук.</p>
-<% elsif product.reviews.exists?(user: Current.user) %>
-  <p class="mb-0 text-secondary"><i class="bi bi-check2-circle"></i> Ви вже залишили відгук; він з'явиться після перевірки модератором.</p>
+<% elsif (own_review = product.reviews.find_by(user: Current.user)) %>
+  <p class="mb-0 text-secondary"><i class="bi bi-check2-circle"></i>
+    <%= own_review.approved? ? "Ваш відгук опубліковано. Дякуємо!" : "Ви вже залишили відгук; він з'явиться після перевірки модератором." %></p>
 <% elsif !Current.user.purchased?(product) %>
   <p class="mb-0 text-secondary"><i class="bi bi-info-circle"></i> Відгук можуть залишити покупці цього телефону.</p>
 <% else %>
