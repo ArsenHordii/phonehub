@@ -57,7 +57,10 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST", "phonehub.onrender.com") }
+  # Адреса сайту для посилань у листах: APP_HOST або ім'я, яке задає Render
+  config.action_mailer.default_url_options = {
+    host: ENV.fetch("APP_HOST") { ENV.fetch("RENDER_EXTERNAL_HOSTNAME", "localhost") }
+  }
 
   # Пошта: за наявності SMTP_ADDRESS листи надсилаються через SMTP,
   # інакше (демо-розгортання) лише записуються в журнал — власний код
