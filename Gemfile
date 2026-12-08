@@ -51,4 +51,4 @@ end
 # json 3.x падає з помилкою quirks_mode на Ruby 3.3 + Rails 8.0 — фіксуємо 2.x
 gem "json", "< 3"
 # Мініатюри фото товарів (Active Storage variants) через ImageMagick
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.3"
