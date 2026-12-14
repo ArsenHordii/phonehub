@@ -18,7 +18,7 @@
     </nav>
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
       <div>
-        <h1 class="h3 mb-1"><%= @category&.name || "Усі телефони" %></h1>
+        <h1 class="h3 mb-1"><%= @category&.name || "Усі товари" %></h1>
         <p class="text-secondary mb-0">
           Знайдено: <%= @products.size %><%= " за запитом «#{params[:q]}»" if params[:q].present? %>
         </p>
@@ -45,7 +45,7 @@
     <% else %>
       <div class="empty-state">
         <i class="bi bi-search"></i>
-        <p>За заданими умовами телефонів не знайдено.</p>
+        <p>За заданими умовами товарів не знайдено.</p>
         <%= link_to "Показати весь каталог", catalog_path, class: "btn btn-accent" %>
       </div>
     <% end %>

@@ -1,10 +1,10 @@
-# Допоміжні методи каталогу та картки телефону — власний код
+# Допоміжні методи каталогу та картки товару — власний код
 # (порожній модуль згенеровано bin/rails g controller Products).
 module ProductsHelper
   # Фото телефону потрібного розміру або заглушка-іконка
   def product_image(product, size = :thumb, photo: nil, **options)
     photo ||= product.photos.first
-    return tag.div(tag.i(class: "bi bi-phone"), class: "no-photo") unless photo
+    return tag.div(tag.i(class: "bi bi-image"), class: "no-photo") unless photo
     image_tag photo.variant(size), alt: options.delete(:alt) || product.name,
                                    loading: "lazy", **options
   end
@@ -42,7 +42,6 @@ module ProductsHelper
   end
 
   # Значення фільтрів каталогу (FR-3.2)
-  def filter_brands = Brand.ordered.map { |b| [ b.name, b.slug ] }
   def filter_os = Product::OS.map { |os| [ os, os ] }
   def filter_ram
     Product.where.not(ram_gb: nil).distinct.order(:ram_gb).pluck(:ram_gb)
@@ -51,6 +50,22 @@ module ProductsHelper
   def filter_storage
     ProductVariant.where.not(storage_gb: nil).distinct.order(:storage_gb)
                   .pluck(:storage_gb).map { |gb| [ ProductVariant.storage_label(gb), gb.to_s ] }
+  end
+
+  # Кольорові кружечки показуються, якщо варіанти мають різні кольори
+  # (для піци «30 см» / «40 см» кольори однакові — лише назви)
+  def swatches?(product) = product.variants.map(&:color_hex).compact.uniq.size > 1
+
+  # Фільтри телефонів показуються, лише якщо в категорії є телефони
+  def phone_filters?(category)
+    scope = category ? Product.active.where(category:) : Product.active
+    scope.where.not(os: nil).or(scope.where.not(ram_gb: nil)).exists?
+  end
+
+  # Бренди, що є в поточній категорії
+  def filter_brands_for(category)
+    scope = category ? Brand.where(id: Product.active.where(category:).select(:brand_id)) : Brand
+    scope.ordered.map { |b| [ b.name, b.slug ] }
   end
 
   def compared?(product) = compare_ids.include?(product.id)

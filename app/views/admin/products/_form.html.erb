@@ -1,5 +1,5 @@
-<%# Форма телефону: характеристики, фото, варіанти пам'яті й
-    кольору (вкладені атрибути, Stimulus nested-form) — власний код %>
+<%# Форма товару: характеристики, фото, варіанти (вкладені атрибути,
+    Stimulus nested-form) — власний код %>
 <%= form_with model: [ :admin, product ], class: "row g-4" do |f| %>
   <div class="col-lg-8">
     <% if product.errors.any? %>
@@ -19,10 +19,12 @@
         <div class="col-md-3">
           <%= f.label :category_id, "Категорія", class: "form-label" %>
           <%= f.collection_select :category_id, Category.ordered, :id, :name, {}, class: "form-select" %>
+          <%= link_to "+ нова категорія", new_admin_category_path, class: "small" %>
         </div>
         <div class="col-md-3">
           <%= f.label :brand_id, "Бренд", class: "form-label" %>
-          <%= f.collection_select :brand_id, Brand.ordered, :id, :name, {}, class: "form-select" %>
+          <%= f.collection_select :brand_id, Brand.ordered, :id, :name, { include_blank: "— без бренду —" }, class: "form-select" %>
+          <%= link_to "+ новий бренд", new_admin_brand_path, class: "small" %>
         </div>
         <div class="col-12">
           <%= f.label :description, class: "form-label" %>
@@ -38,7 +40,14 @@
     </section>
 
     <section class="panel mb-3">
-      <h2 class="h5 mb-3">Характеристики</h2>
+      <h2 class="h5 mb-2">Характеристики</h2>
+      <%= f.label :extra_specs, "Будь-які характеристики — кожна з нового рядка у форматі «Назва: значення»", class: "form-label" %>
+      <%= f.text_area :extra_specs, rows: 4, class: "form-control",
+                      placeholder: "Діаметр: 30 см\nВага: 550 г\nСклад: моцарела, томати, базилік" %>
+    </section>
+
+    <details class="panel mb-3" <%= "open" if product.phone_specs? || product.new_record? && product.category&.slug.in?(%w[smartphones foldables feature-phones]) %>>
+      <summary class="h5 mb-3">Характеристики телефону (необов'язково)</summary>
       <div class="row g-3">
         <div class="col-md-4">
           <%= f.label :os, class: "form-label" %>
@@ -62,11 +71,11 @@
           </div>
         </div>
       </div>
-    </section>
+    </details>
 
     <section class="panel mb-3" data-controller="nested-form">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h5 mb-0">Варіанти (пам'ять, колір, ціна, залишок)</h2>
+        <h2 class="h5 mb-0">Варіанти (колір або розмір, ціна, залишок)</h2>
         <button type="button" class="btn btn-sm btn-outline-dark" data-action="nested-form#add">
           <i class="bi bi-plus-lg"></i> Додати варіант
         </button>
@@ -108,7 +117,7 @@
       <%= f.text_field :photo_credit, class: "form-control", placeholder: "Автор (CC BY-SA 4.0)" %>
     </section>
     <div class="d-grid gap-2">
-      <%= f.submit product.new_record? ? "Додати телефон" : "Зберегти зміни", class: "btn btn-accent btn-lg" %>
+      <%= f.submit product.new_record? ? "Додати товар" : "Зберегти зміни", class: "btn btn-accent btn-lg" %>
       <%= link_to "Скасувати", admin_products_path, class: "btn btn-link" %>
     </div>
   </div>

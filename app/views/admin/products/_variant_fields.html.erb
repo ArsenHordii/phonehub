@@ -1,19 +1,19 @@
-<%# Рядок варіанта телефону у формі (вкладені атрибути) — власний код %>
+<%# Рядок варіанта товару у формі (вкладені атрибути) — власний код %>
 <div class="variant-row mb-2" data-nested-form-target="item">
   <%= f.hidden_field :id if f.object.persisted? %>
   <%= f.hidden_field :_destroy, value: false, data: { nested_form_target: "destroy" } %>
   <div class="row g-2 align-items-end">
     <div class="col-6 col-md-2">
-      <%= f.label :storage_gb, "Пам'ять", class: "form-label small mb-1" %>
+      <%= f.label :storage_gb, "Пам'ять (телефон)", class: "form-label small mb-1" %>
       <%= f.select :storage_gb, ProductVariant::STORAGES.map { |gb| [ ProductVariant.storage_label(gb), gb ] },
                    { include_blank: "—" }, class: "form-select form-select-sm" %>
     </div>
     <div class="col-6 col-md-4">
-      <%= f.label :color, "Колір", class: "form-label small mb-1" %>
+      <%= f.label :color, "Колір / варіант", class: "form-label small mb-1" %>
       <div class="input-group input-group-sm">
         <%= f.color_field :color_hex, value: f.object.color_hex.presence || "#cccccc",
                           class: "form-control form-control-color", title: "Код кольору" %>
-        <%= f.text_field :color, class: "form-control #{invalid_class(f.object, :color)}" %>
+        <%= f.text_field :color, class: "form-control #{invalid_class(f.object, :color)}", placeholder: "Чорний, 30 см…" %>
       </div>
     </div>
     <div class="col-4 col-md-2">

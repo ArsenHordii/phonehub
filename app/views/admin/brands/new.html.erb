@@ -1,0 +1,3 @@
+<% content_for :title, "Новий бренд — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Новий бренд" } do %><% end %>
+<%= render "admin/brands/form", brand: @brand %>

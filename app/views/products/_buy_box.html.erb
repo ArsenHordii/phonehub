@@ -1,11 +1,13 @@
-<%# Блок покупки: вибір пам'яті й кольору (Stimulus variant),
+<%# Блок покупки: вибір пам'яті й кольору або іншого варіанта (Stimulus variant),
     ціна, наявність, кошик і порівняння — власний код %>
 <div class="buy-box" data-controller="variant"
      data-variant-variants-value="<%= variants_json(product) %>"
      data-variant-selected-value="<%= variant.id %>">
   <p class="text-secondary mb-1">
-    <%= link_to product.brand.name, catalog_path(brand: [ product.brand.slug ]) %>
-    · <%= product.category.name %>
+    <% if product.brand %>
+      <%= link_to product.brand.name, catalog_path(brand: [ product.brand.slug ]) %> ·
+    <% end %>
+    <%= link_to product.category.name, catalog_path(product.category) %>
   </p>
   <h1 class="mb-1"><%= product.name %></h1>
   <p class="mb-3">
@@ -27,13 +29,14 @@
       </div>
     </div>
   <% end %>
+  <% option_name = product.storages.any? || swatches?(product) ? "Колір" : "Варіант" %>
   <div class="mb-3">
-    <p class="option-label">Колір: <span class="fw-normal" data-variant-target="colorName"><%= variant.color %></span></p>
-    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Колір">
+    <p class="option-label"><%= option_name %>: <span class="fw-normal" data-variant-target="colorName"><%= variant.color %></span></p>
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="<%= option_name %>">
       <% product.colors.each do |name, hex| %>
         <button type="button" class="option-btn color-btn" data-variant-target="color"
                 data-color="<%= name %>" data-action="variant#pickColor" aria-pressed="false">
-          <span class="swatch" style="--swatch: <%= hex %>"></span><%= name %>
+          <% if swatches?(product) %><span class="swatch" style="--swatch: <%= hex %>"></span><% end %><%= name %>
         </button>
       <% end %>
     </div>

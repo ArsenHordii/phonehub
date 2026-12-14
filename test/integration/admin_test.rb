@@ -95,6 +95,41 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test "менеджер додає категорію, бренд і будь-який товар без бренду" do
+    sign_in_as users(:manager)
+    [ admin_categories_path, new_admin_category_path, admin_brands_path, new_admin_brand_path ].each do |path|
+      get path
+      assert_response :success, path
+    end
+
+    post admin_categories_path, params: { category: { name: "Піца", position: 5 } }
+    pizza = Category.find_by!(name: "Піца")
+    assert_equal "pitsa", pizza.slug
+    post admin_brands_path, params: { brand: { name: "Toyota", country: "Японія" } }
+    assert Brand.exists?(name: "Toyota", slug: "toyota")
+
+    post admin_products_path, params: { product: {
+      name: "Піца Маргарита", category_id: pizza.id, brand_id: "", active: "1",
+      extra_specs: "Склад: моцарела, томати\nВага: 550 г\nбез двокрапки",
+      variants_attributes: { "0" => { color: "30 см", price: "219", stock: "20" },
+                             "1" => { color: "40 см", price: "299", stock: "10" } } } }
+    product = Product.find_by!(name: "Піца Маргарита")
+    assert_nil product.brand
+    assert_equal({ "Склад" => "моцарела, томати", "Вага" => "550 г" }, product.extra_specs_hash)
+    assert_not product.specs.key?("NFC")
+
+    get catalog_path(pizza)
+    assert_select "h3", /Піца Маргарита/
+    assert_select "legend", text: "Операційна система", count: 0
+    get product_path(product)
+    assert_response :success
+    assert_select ".option-label", /Варіант/
+    assert_select ".option-btn", text: /40 см/
+
+    delete admin_category_path(pizza)
+    assert Category.exists?(pizza.id), "категорію з товарами не можна видалити"
+  end
+
   test "ролі змінює лише адміністратор, і не собі" do
     sign_in_as users(:manager)
     patch admin_user_path(users(:taras)), params: { user: { role: "admin" } }

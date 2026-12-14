@@ -1,0 +1,28 @@
+<%# Список брендів у панелі (FR-7.3) %>
+<% content_for :title, "Бренди — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Бренди" } do %>
+  <%= link_to new_admin_brand_path, class: "btn btn-accent" do %><i class="bi bi-plus-lg"></i> Додати бренд<% end %>
+<% end %>
+<div class="table-responsive">
+  <table class="table align-middle bg-white">
+    <thead class="table-light">
+      <tr><th scope="col">Бренд</th><th scope="col">Країна</th>
+          <th scope="col" class="text-center">Товарів</th><th scope="col"><span class="visually-hidden">Дії</span></th></tr>
+    </thead>
+    <tbody>
+      <% @brands.each do |brand| %>
+        <tr>
+          <td><%= brand.name %></td>
+          <td><%= brand.country.presence || "—" %></td>
+          <td class="text-center"><%= brand.products_count %></td>
+          <td class="text-end text-nowrap">
+            <%= link_to "Редагувати", edit_admin_brand_path(brand), class: "btn btn-sm btn-outline-dark" %>
+            <%= button_to "Видалити", admin_brand_path(brand), method: :delete, form_class: "d-inline",
+                          class: "btn btn-sm btn-outline-danger", disabled: brand.products_count.positive?,
+                          title: ("Спочатку змініть бренд у товарів" if brand.products_count.positive?) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

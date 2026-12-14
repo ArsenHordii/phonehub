@@ -1,0 +1,3 @@
+<% content_for :title, "Нова категорія — панель" %>
+<%= render layout: "admin/nav", locals: { title: "Нова категорія" } do %><% end %>
+<%= render "admin/categories/form", category: @category %>

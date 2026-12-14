@@ -58,7 +58,7 @@ uk:
       above_price: "має бути більше за поточну ціну"
   activerecord:
     models:
-      product: "Телефон"
+      product: "Товар"
       order: "Замовлення"
     attributes:
       user:
@@ -72,9 +72,12 @@ uk:
       category:
         name: "Назва"
         slug: "Адреса (slug)"
+        description: "Опис"
+        position: "Порядок у меню"
       brand:
         name: "Назва"
         slug: "Адреса (slug)"
+        country: "Країна"
       product:
         name: "Назва"
         slug: "Адреса (slug)"
@@ -96,10 +99,11 @@ uk:
         active: "Показувати в каталозі"
         photos: "Фото"
         variants: "Варіанти"
+        extra_specs: "Інші характеристики"
       product_variant:
-        product: "Телефон"
+        product: "Товар"
         storage_gb: "Пам'ять"
-        color: "Колір"
+        color: "Колір / варіант"
         color_hex: "Код кольору"
         price: "Ціна"
         old_price: "Стара ціна"
@@ -107,7 +111,7 @@ uk:
         sku: "Артикул"
       product/variants:
         storage_gb: "Пам'ять варіанта"
-        color: "Колір варіанта"
+        color: "Колір / назва варіанта"
         color_hex: "Код кольору варіанта"
         price: "Ціна варіанта"
         old_price: "Стара ціна варіанта"

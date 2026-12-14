@@ -37,6 +37,8 @@ Rails.application.routes.draw do
   namespace :admin do
     root "dashboard#index"
     resources :products, except: :show
+    resources :categories, except: :show
+    resources :brands, except: :show
     resources :orders, only: %i[index show update]
     resources :reviews, only: %i[index update destroy]
     resources :feedback_messages, only: %i[index show update]

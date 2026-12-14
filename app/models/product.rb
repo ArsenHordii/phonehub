@@ -1,4 +1,6 @@
-# Модель телефону (товару) каталогу PhoneHub (FR-2, FR-3).
+# Модель товару каталогу PhoneHub (FR-2, FR-3): телефон або будь-який
+# інший товар — характеристики телефону необов'язкові, а довільні
+# характеристики задаються рядками «Назва: значення».
 # Каркас: bin/rails g model Product …; зв'язки, фото, валідації,
 # скоупи пошуку й фільтрів та методи — власний код.
 class Product < ApplicationRecord
@@ -10,7 +12,7 @@ class Product < ApplicationRecord
   PHOTO_TYPES = %w[image/jpeg image/png image/webp].freeze
 
   belongs_to :category
-  belongs_to :brand
+  belongs_to :brand, optional: true
   has_many :variants, -> { order(:storage_gb, :price, :id) },
            class_name: "ProductVariant", dependent: :destroy,
            inverse_of: :product
@@ -47,7 +49,7 @@ class Product < ApplicationRecord
   scope :search, lambda { |query|
     next all if query.blank?
     pattern = "%#{sanitize_sql_like(query.strip)}%"
-    joins(:brand).where("products.name LIKE :q OR brands.name LIKE :q " \
+    left_joins(:brand).where("products.name LIKE :q OR brands.name LIKE :q " \
                         "OR products.processor LIKE :q", q: pattern)
   }
   scope :with_brands, ->(slugs) { slugs.present? ? where(brand: Brand.where(slug: slugs)) : all }
@@ -97,14 +99,28 @@ class Product < ApplicationRecord
 
   def discount? = variants.any?(&:discount?)
 
-  # Чи купували цей телефон (тоді його не можна видалити)
+  # Чи купували цей товар (тоді його не можна видалити)
   def ordered? = OrderItem.joins(:product_variant)
                           .exists?(product_variants: { product_id: id })
+
+  # Чи заповнено характеристики телефону (тоді показується й NFC)
+  def phone_specs?
+    [ os, screen_size, display_type, resolution, processor, ram_gb, main_camera_mp,
+      front_camera_mp, battery_mah, sim_count ].any?(&:present?)
+  end
+
+  # Довільні характеристики: кожен рядок «Назва: значення»
+  def extra_specs_hash
+    extra_specs.to_s.lines.filter_map do |line|
+      name, value = line.split(":", 2).map(&:strip)
+      [ name, value ] if name.present? && value.present?
+    end.to_h
+  end
 
   # Характеристики для картки товару та порівняння (FR-3.3)
   def specs
     {
-      "Бренд" => brand.name,
+      "Бренд" => brand&.name,
       "Операційна система" => os,
       "Діагональ екрана" => screen_size && "#{screen_size.to_s.sub('.', ',')}″",
       "Тип екрана" => display_type,
@@ -116,16 +132,16 @@ class Product < ApplicationRecord
       "Фронтальна камера" => front_camera_mp && "#{front_camera_mp} Мп",
       "Акумулятор" => battery_mah && "#{battery_mah} мА·год",
       "Кількість SIM" => sim_count,
-      "NFC" => nfc? ? "так" : "ні",
+      "NFC" => (nfc? ? "так" : "ні" if phone_specs? || nfc?),
       "Рік випуску" => release_year
-    }.compact
+    }.compact.merge(extra_specs_hash)
   end
 
   private
     # Адреса сторінки з назви (з транслітерацією); за збігу — суфікс -2, -3…
     def generate_slug
       return if slug.present? || name.blank?
-      base = name.parameterize(locale: :uk).presence || "phone"
+      base = name.parameterize(locale: :uk).presence || "product"
       self.slug = base
       suffix = 1
       while Product.where.not(id:).exists?(slug:)
