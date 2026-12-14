@@ -24,7 +24,7 @@
       <%= product_image(product, :thumb, alt: "") %>
     <% end %>
     <div class="card-body d-flex flex-column pt-2">
-      <p class="small text-secondary mb-1"><%= product.brand.name %></p>
+      <p class="small text-secondary mb-1"><%= product.brand&.name || product.category.name %></p>
       <h3 class="h6 card-title mb-1"><%= link_to product.name, product %></h3>
       <p class="small mb-1">
         <%= stars(product.rating) %>
@@ -33,10 +33,11 @@
       <p class="key-specs mb-2">
         <%= [ product.screen_size && "#{product.screen_size.to_s.sub('.', ',')}″",
               product.ram_gb && "#{product.ram_gb} ГБ RAM",
-              storage_range(product) ].compact.join(" · ") %>
+              storage_range(product),
+              *(product.extra_specs_hash.first(2).map { |k, v| "#{k}: #{v}" } unless product.phone_specs?) ].compact.join(" · ") %>
       </p>
       <div class="swatches mb-2" aria-label="Кольори">
-        <% product.colors.first(6).each do |name, hex| %>
+        <% product.colors.select { |_, hex| hex.present? }.first(6).each do |name, hex| %>
           <span class="swatch" style="--swatch: <%= hex %>" title="<%= name %>"></span>
         <% end %>
       </div>

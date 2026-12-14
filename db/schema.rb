@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_191445) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_100000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -157,7 +157,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_191445) do
 
   create_table "products", force: :cascade do |t|
     t.integer "category_id", null: false
-    t.integer "brand_id", null: false
+    t.integer "brand_id"
     t.string "name", null: false
     t.string "slug", null: false
     t.text "description"
@@ -179,6 +179,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_191445) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "photo_credit"
+    t.text "extra_specs"
     t.index ["brand_id"], name: "index_products_on_brand_id"
     t.index ["category_id"], name: "index_products_on_category_id"
     t.index ["slug"], name: "index_products_on_slug", unique: true

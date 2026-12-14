@@ -9,7 +9,7 @@
     <h2 class="sidebar-title">Категорії</h2>
     <nav class="list-group mb-4" aria-label="Категорії">
       <%= link_to catalog_path, class: [ "list-group-item list-group-item-action", { active: category.nil? && current_page?(catalog_path) } ] do %>
-        <i class="bi bi-grid"></i> Усі телефони
+        <i class="bi bi-grid"></i> Усі товари
       <% end %>
       <% Category.ordered.each do |c| %>
         <%= link_to catalog_path(c), class: [ "list-group-item list-group-item-action", { active: c == category } ],
@@ -34,16 +34,22 @@
                              "aria-label": "Ціна до" %>
         </div>
       </fieldset>
-      <%= render "shared/check_group", name: :brand, legend: "Бренд", options: filter_brands %>
-      <%= render "shared/check_group", name: :os, legend: "Операційна система", options: filter_os %>
-      <%= render "shared/check_group", name: :storage, legend: "Вбудована пам'ять", options: filter_storage %>
-      <%= render "shared/check_group", name: :ram, legend: "Оперативна пам'ять", options: filter_ram %>
+      <% brands = filter_brands_for(category) %>
+      <%= render "shared/check_group", name: :brand, legend: "Бренд", options: brands if brands.any? %>
+      <% phones = phone_filters?(category) %>
+      <% if phones %>
+        <%= render "shared/check_group", name: :os, legend: "Операційна система", options: filter_os %>
+        <%= render "shared/check_group", name: :storage, legend: "Вбудована пам'ять", options: filter_storage %>
+        <%= render "shared/check_group", name: :ram, legend: "Оперативна пам'ять", options: filter_ram %>
+      <% end %>
       <fieldset class="mb-3">
         <legend>Інше</legend>
-        <div class="form-check">
-          <%= check_box_tag :nfc, "1", params[:nfc] == "1", class: "form-check-input" %>
-          <%= label_tag :nfc, "NFC (безконтактна оплата)", class: "form-check-label" %>
-        </div>
+        <% if phones %>
+          <div class="form-check">
+            <%= check_box_tag :nfc, "1", params[:nfc] == "1", class: "form-check-input" %>
+            <%= label_tag :nfc, "NFC (безконтактна оплата)", class: "form-check-label" %>
+          </div>
+        <% end %>
         <div class="form-check">
           <%= check_box_tag :in_stock, "1", params[:in_stock] == "1", class: "form-check-input" %>
           <%= label_tag :in_stock, "Лише в наявності", class: "form-check-label" %>

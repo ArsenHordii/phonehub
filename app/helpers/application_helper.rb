@@ -70,6 +70,6 @@ module ApplicationHelper
   end
 
   def category_icon(category)
-    tag.i(class: [ "bi", CATEGORY_ICONS.fetch(category.slug, "bi-phone") ])
+    tag.i(class: [ "bi", CATEGORY_ICONS.fetch(category.slug, "bi-box-seam") ])
   end
 end

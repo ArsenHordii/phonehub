@@ -58,7 +58,7 @@
 </div>
 
 <% if @similar.any? %>
-  <h2 class="section-title">Схожі телефони</h2>
+  <h2 class="section-title">Схожі товари</h2>
   <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
     <%= render partial: "products/card", collection: @similar, as: :product %>
   </div>
